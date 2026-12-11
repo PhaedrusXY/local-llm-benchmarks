@@ -39,6 +39,8 @@ jobs:
           persist-credentials: false
       - name: Run controls and grade
         run: python3 scripts/grade.py "$MODEL" "$SUITE"
+      - name: Characterize official failures in separate offline containers
+        run: python3 scripts/diagnostics.py
       - name: Preserve official evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

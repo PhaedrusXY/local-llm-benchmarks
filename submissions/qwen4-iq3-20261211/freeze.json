@@ -1,0 +1,16 @@
+{
+  "configuration": "qwen4-iq3-20261211",
+  "suites": {
+    "humaneval": {
+      "count": 164,
+      "sha256": "efdce64926707d459ac3e7ed5f55c26f6e8c6aea1853062f145de9f92fdfb4a3",
+      "empty": 0
+    },
+    "mbpp": {
+      "count": 378,
+      "sha256": "a16013d385b45e5ae5567b987645a65c6c2694b17a6c624527543a459eb1581e",
+      "empty": 7
+    }
+  },
+  "generation_metrics_sha256": "86041379c278fc250b99712205271d81393676b4658135860d6b3a6b0754bc4f"
+}

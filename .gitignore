@@ -1,0 +1,4 @@
+.grader/
+.scratch/
+artifacts/
+__pycache__/
