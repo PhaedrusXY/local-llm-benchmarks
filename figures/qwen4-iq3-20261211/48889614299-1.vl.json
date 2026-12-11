@@ -1,0 +1,157 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Expanded passes within the observed token budget",
+  "description": "Retrospective fraction of all tasks solved at or below each generated length.",
+  "width": 520,
+  "height": 265,
+  "data": {
+    "values": [
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 256,
+        "finished_at_or_below": 2,
+        "expanded_correct": 2,
+        "full_denominator": 164,
+        "rate": 0.012195121951219513
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 512,
+        "finished_at_or_below": 29,
+        "expanded_correct": 29,
+        "full_denominator": 164,
+        "rate": 0.17682926829268292
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 1024,
+        "finished_at_or_below": 111,
+        "expanded_correct": 106,
+        "full_denominator": 164,
+        "rate": 0.6463414634146342
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 2048,
+        "finished_at_or_below": 158,
+        "expanded_correct": 145,
+        "full_denominator": 164,
+        "rate": 0.8841463414634146
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 4096,
+        "finished_at_or_below": 162,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 8192,
+        "finished_at_or_below": 164,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      },
+      {
+        "suite": "HumanEval",
+        "max_observed_tokens": 16384,
+        "finished_at_or_below": 164,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 256,
+        "finished_at_or_below": 1,
+        "expanded_correct": 1,
+        "full_denominator": 378,
+        "rate": 0.0026455026455026454
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 512,
+        "finished_at_or_below": 36,
+        "expanded_correct": 31,
+        "full_denominator": 378,
+        "rate": 0.082010582010582
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 1024,
+        "finished_at_or_below": 200,
+        "expanded_correct": 162,
+        "full_denominator": 378,
+        "rate": 0.42857142857142855
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 2048,
+        "finished_at_or_below": 338,
+        "expanded_correct": 251,
+        "full_denominator": 378,
+        "rate": 0.6640211640211641
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 4096,
+        "finished_at_or_below": 361,
+        "expanded_correct": 261,
+        "full_denominator": 378,
+        "rate": 0.6904761904761905
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 8192,
+        "finished_at_or_below": 368,
+        "expanded_correct": 264,
+        "full_denominator": 378,
+        "rate": 0.6984126984126984
+      },
+      {
+        "suite": "MBPP",
+        "max_observed_tokens": 16384,
+        "finished_at_or_below": 378,
+        "expanded_correct": 266,
+        "full_denominator": 378,
+        "rate": 0.7037037037037037
+      }
+    ]
+  },
+  "mark": {
+    "type": "line",
+    "point": true
+  },
+  "encoding": {
+    "x": {
+      "field": "max_observed_tokens",
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "base": 2
+      },
+      "title": "Observed maximum generated tokens"
+    },
+    "y": {
+      "field": "rate",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      },
+      "axis": {
+        "format": ".0%"
+      },
+      "title": "Expanded passes / all tasks"
+    },
+    "color": {
+      "field": "suite",
+      "type": "nominal",
+      "title": "Suite"
+    }
+  }
+}

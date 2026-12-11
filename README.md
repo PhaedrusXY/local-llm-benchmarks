@@ -1,9 +1,37 @@
 # Local LLM benchmarks
 
-This repository records reproducible, single-response programming benchmarks for locally served models. Each configuration has a frozen submission and a separate grading record.
+Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
-## Qwen4-35B-A3B preliminary IQ3 run
+## Preliminary IQ3 results
 
-ISTA-DASLab’s GSQ–RCO IQ3_XXS configuration generated 542 answers to HumanEval+ v0.1.10 and MBPP+ v0.2.0 using Magnitude 0.3.25 on an RTX 4070 and Intel Core i7-13700F. Generation took 2 h 35 min 27 s and used 730,352 output tokens, including reasoning. Seven MBPP+ requests exhausted 16,384 tokens without final code. They remain in the denominator. Official GitHub-hosted accuracy results will be added after grading.
+Qwen4-35B-A3B GSQ–RCO IQ3_XXS solved **148/164 HumanEval+ tasks** and **266/378 MBPP+ tasks**. The submissions were generated locally and graded on a GitHub-hosted Linux runner. The paired IQ3–NVFP4 comparison and independent local grading are separate experiments in progress. [Completed Actions run](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299) · [Download the official grader artifact](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299/artifacts/16576696508)
 
-The quantization comparison remains in progress. The benchmark measures standalone Python functions. Multi-file changes, C++ builds and agent tool use require separate evaluations.
+| Suite | Original pass@1 | Expanded pass@1 | Expanded passes per generation hour |
+| --- | ---: | ---: | ---: |
+| HumanEval | 159/164 (97.0%) | 148/164 (90.2%) | 249.9 |
+| MBPP | 352/378 (93.1%) | 266/378 (70.4%) | 133.1 |
+| Combined on this task mix | 511/542 (94.3%) | 414/542 (76.4%) | 159.8 |
+
+The added tests caught 11 HumanEval answers and 86 MBPP answers that passed their original tests. All 542 attempts count, including the seven that returned no final code. The official evaluator recorded zero infrastructure failures and zero task-level timeout labels. Two failures hit the independent diagnostic replay's time limit. [All task outcomes](results/qwen4-iq3-20261211/48889614299-1/task-results.csv) · [Raw evaluator results](results/qwen4-iq3-20261211/48889614299-1/raw)
+
+### Time and reasoning efficiency
+
+Generation took **2 h 35 min 27 s** and consumed **730,352 output tokens**, including reasoning. The median task took **12.1 s** and used **932 tokens**. The mean length was 1,348 tokens. The model delivered **78.3 tokens/s end to end**, **83.5 tokens/s during decode**, and spent **1,764 generated tokens per expanded-test pass** across all attempts.
+
+Of 414 expanded-test passes, **396** finished within 2,048 tokens and **409** within 4,096. Seven MBPP+ attempts each used the full 16,384-token allowance and provided no final code. They accounted for 22.3 minutes and 15.7% of output tokens. The saved responses show repeated sequence calculations, precision checks and attempts to reconcile examples with competing interpretations. Budget figures describe the responses actually generated. Independent runs with smaller caps could yield different outcomes. [Truncation analysis](reports/iq3-truncations.md) · [Distributions, failures and budget tables](reports/qwen4-iq3-20261211/48889614299-1.md)
+
+![Fraction of full-suite tasks solved within each observed output length](figures/qwen4-iq3-20261211/48889614299-1.png)
+
+### What ran
+
+Generation used an Intel Core i7-13700F, 64 GB RAM, an NVIDIA RTX 4070 (12 GB), Windows 11 and Magnitude 0.3.25. IQ3 weights came from ISTA-DASLab revision `97be0ad8caca2bdc547333da095d8551bc8019c2`. Both configurations use the Magnitude DFlash2 BF16 drafter at block size 8. Each task received one fresh response with 32,768 context, high reasoning, a 16,384-token combined output cap, temperature 1.0, top-p 0.95, top-k 20, min-p 0, presence penalty 0, repetition penalty 1 and seed 424242. [Configuration](configurations/qwen4-iq3-20261211.json) · [Frozen protocol and ordered task IDs](methodology/evalplus.json)
+
+GitHub graded HumanEval+ v0.1.10 and MBPP+ v0.2.0 using the pinned EvalPlus source and Docker image. Docker disabled networking for candidate execution and enforced 2 CPUs, 6 GiB memory, 192 PIDs, one evaluation worker and a 4 GiB process limit. Reference solutions passed and deliberately incorrect controls failed the original and expanded tests on each suite. The cloud runner used an Intel Xeon 6975P-C running Ubuntu, while local grading uses Docker on WSL 2. CPU-dependent timeouts can differ. [Actual runner environment](results/qwen4-iq3-20261211/48889614299-1/environment.json) · [Official controls](results/qwen4-iq3-20261211/48889614299-1/raw/controls)
+
+### Published reference scores
+
+The EvalPlus leaderboard reports **87.2% HumanEval+ and 72.2% MBPP+** for GPT-4o (August 2024), and **81.7% and 74.3%** for Claude Sonnet 3.5 (June 2024). These are historical external results. The leaderboard uses greedy decoding and describes 399 hand-verified MBPP tasks. This run used seeded sampling, reasoning tokens and 378 verified MBPP IDs. Public benchmark exposure, prompts, inference settings and host differences limit quantitative comparisons. The results measure standalone Python function writing. They do not establish equivalent agent performance or predict Unreal Engine build success. A common preconversion checkpoint for IQ3 and NVFP4 was not verified. [EvalPlus leaderboard protocol](https://evalplus.github.io/leaderboard.html) · [Revision-pinned leaderboard data](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json)
+
+## Reproduce or extend the run
+
+Open **Actions → Grade frozen submissions → Run workflow**, choose `qwen4-iq3-20261211` and select both suites or one. The workflow verifies both dataset hashes and both frozen submission files before scoring. Each invocation retains its own artifact. To rebuild the analysis after downloading and extracting the artifact, run `python scripts/analyze.py /path/to/extracted-artifact qwen4-iq3-20261211` from the checkout. [Full instructions and attribution](methodology/README.md) · [Frozen submissions](submissions/qwen4-iq3-20261211) · [Machine-readable summary](results/qwen4-iq3-20261211/48889614299-1/summary.json) · [Figure specification](figures/qwen4-iq3-20261211/48889614299-1.vl.json)

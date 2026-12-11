@@ -1,0 +1,16 @@
+{
+  "configuration": "qwen4-iq3-20261211",
+  "suite": "all",
+  "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "image_id": "sha256:f9d1e7b55cae8a8c1548f15e7978502ec958bd5e6d41776a0a65ee0f92fe9c1e",
+  "evalplus_git": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+  "kernel": "7.0.0-1018-aws",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "memory": "MemTotal:       16078380 kB",
+  "docker": "28.0.4",
+  "runner": "ubuntu-24.04",
+  "runner_image_version": "20261129.29.1",
+  "run_id": "48889614299",
+  "attempt": "1",
+  "commit": "8eec9979b856ca02bf39d055124aa660181b86eb"
+}

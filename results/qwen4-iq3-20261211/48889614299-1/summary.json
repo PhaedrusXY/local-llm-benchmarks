@@ -1,0 +1,456 @@
+{
+  "humaneval": {
+    "attempts": 164,
+    "base_passes": 159,
+    "base_failures": 5,
+    "base_pass_at_1": 0.9695121951219512,
+    "expanded_passes": 148,
+    "expanded_failures": 16,
+    "expanded_pass_at_1": 0.9024390243902439,
+    "base_pass_expanded_fail": 11,
+    "generation_seconds": 2132.2949375999306,
+    "generated_tokens": 156942,
+    "time_per_task_s": {
+      "mean": 13.001798399999577,
+      "median": 11.291529949998221,
+      "min": 3.1407076999967103,
+      "p10": 6.4618859400034125,
+      "p25": 8.373664675000327,
+      "p75": 14.932542350003132,
+      "p90": 20.28088526000357,
+      "p95": 25.02913115499687,
+      "p99": 54.90893360799616,
+      "max": 62.93956339999568
+    },
+    "generated_tokens_per_task": {
+      "mean": 956.9634146341464,
+      "median": 815.5,
+      "min": 189,
+      "p10": 427.6,
+      "p25": 599.25,
+      "p75": 1123.5,
+      "p90": 1536.1000000000006,
+      "p95": 1887.3999999999996,
+      "p99": 3896.7600000000016,
+      "max": 4275
+    },
+    "end_to_end_tps": 73.6023883153101,
+    "decode_tps_weighted": 81.01301708080611,
+    "median_server_decode_tps": 82.96160983087182,
+    "base_correct_per_hour": 268.4431641732838,
+    "expanded_correct_per_hour": 249.87162451349684,
+    "tokens_per_base_correct": 987.0566037735849,
+    "tokens_per_expanded_correct": 1060.418918918919,
+    "failure_classes": {
+      "passed": 148,
+      "incorrect_result": 13,
+      "runtime_exception": 2,
+      "official_failure_unresolved": 1
+    },
+    "official_timeout_tasks": 0,
+    "diagnostic_timeout_tasks": 1,
+    "infra_failures": 0,
+    "budget_exhaustions": 0,
+    "capped_tokens": 0,
+    "capped_seconds": 0,
+    "length_bins": [
+      {
+        "low": 0,
+        "high_exclusive": 512,
+        "count": 28,
+        "expanded_correct": 28,
+        "accuracy": 1.0
+      },
+      {
+        "low": 512,
+        "high_exclusive": 1024,
+        "count": 83,
+        "expanded_correct": 78,
+        "accuracy": 0.9397590361445783
+      },
+      {
+        "low": 1024,
+        "high_exclusive": 2048,
+        "count": 47,
+        "expanded_correct": 39,
+        "accuracy": 0.8297872340425532
+      },
+      {
+        "low": 2048,
+        "high_exclusive": 4096,
+        "count": 4,
+        "expanded_correct": 3,
+        "accuracy": 0.75
+      },
+      {
+        "low": 4096,
+        "high_exclusive": 8192,
+        "count": 2,
+        "expanded_correct": 0,
+        "accuracy": 0.0
+      },
+      {
+        "low": 8192,
+        "high_exclusive": 16385,
+        "count": 0,
+        "expanded_correct": 0,
+        "accuracy": null
+      }
+    ],
+    "cumulative_budgets": [
+      {
+        "max_observed_tokens": 256,
+        "finished_at_or_below": 2,
+        "expanded_correct": 2,
+        "full_denominator": 164,
+        "rate": 0.012195121951219513
+      },
+      {
+        "max_observed_tokens": 512,
+        "finished_at_or_below": 29,
+        "expanded_correct": 29,
+        "full_denominator": 164,
+        "rate": 0.17682926829268292
+      },
+      {
+        "max_observed_tokens": 1024,
+        "finished_at_or_below": 111,
+        "expanded_correct": 106,
+        "full_denominator": 164,
+        "rate": 0.6463414634146342
+      },
+      {
+        "max_observed_tokens": 2048,
+        "finished_at_or_below": 158,
+        "expanded_correct": 145,
+        "full_denominator": 164,
+        "rate": 0.8841463414634146
+      },
+      {
+        "max_observed_tokens": 4096,
+        "finished_at_or_below": 162,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      },
+      {
+        "max_observed_tokens": 8192,
+        "finished_at_or_below": 164,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      },
+      {
+        "max_observed_tokens": 16384,
+        "finished_at_or_below": 164,
+        "expanded_correct": 148,
+        "full_denominator": 164,
+        "rate": 0.9024390243902439
+      }
+    ]
+  },
+  "mbpp": {
+    "attempts": 378,
+    "base_passes": 352,
+    "base_failures": 26,
+    "base_pass_at_1": 0.9312169312169312,
+    "expanded_passes": 266,
+    "expanded_failures": 112,
+    "expanded_pass_at_1": 0.7037037037037037,
+    "base_pass_expanded_fail": 86,
+    "generation_seconds": 7194.7745170999115,
+    "generated_tokens": 573410,
+    "time_per_task_s": {
+      "mean": 19.033795018782836,
+      "median": 12.4194908999998,
+      "min": 2.8800121000022045,
+      "p10": 6.8045649299958315,
+      "p25": 8.999806874999194,
+      "p75": 17.36992889999601,
+      "p90": 27.74585175000029,
+      "p95": 40.0076202600012,
+      "p99": 186.58916816799876,
+      "max": 228.39345740000135
+    },
+    "generated_tokens_per_task": {
+      "mean": 1516.957671957672,
+      "median": 985.5,
+      "min": 172,
+      "p10": 518.4,
+      "p25": 735.25,
+      "p75": 1362.75,
+      "p90": 2074.4,
+      "p95": 3475.799999999988,
+      "p99": 16384.0,
+      "max": 16384
+    },
+    "end_to_end_tps": 79.6981196057179,
+    "decode_tps_weighted": 84.22984244658667,
+    "median_server_decode_tps": 86.36561174873704,
+    "base_correct_per_hour": 176.1278267982172,
+    "expanded_correct_per_hour": 133.09659638728914,
+    "tokens_per_base_correct": 1629.0056818181818,
+    "tokens_per_expanded_correct": 2155.6766917293235,
+    "failure_classes": {
+      "passed": 266,
+      "runtime_exception": 49,
+      "incorrect_result": 54,
+      "output_budget": 7,
+      "non_executable_definition": 1,
+      "official_failure_unresolved": 1
+    },
+    "official_timeout_tasks": 0,
+    "diagnostic_timeout_tasks": 1,
+    "infra_failures": 0,
+    "budget_exhaustions": 7,
+    "capped_tokens": 114688,
+    "capped_seconds": 1335.4514888999984,
+    "length_bins": [
+      {
+        "low": 0,
+        "high_exclusive": 512,
+        "count": 34,
+        "expanded_correct": 30,
+        "accuracy": 0.8823529411764706
+      },
+      {
+        "low": 512,
+        "high_exclusive": 1024,
+        "count": 166,
+        "expanded_correct": 132,
+        "accuracy": 0.7951807228915663
+      },
+      {
+        "low": 1024,
+        "high_exclusive": 2048,
+        "count": 138,
+        "expanded_correct": 89,
+        "accuracy": 0.644927536231884
+      },
+      {
+        "low": 2048,
+        "high_exclusive": 4096,
+        "count": 23,
+        "expanded_correct": 10,
+        "accuracy": 0.43478260869565216
+      },
+      {
+        "low": 4096,
+        "high_exclusive": 8192,
+        "count": 7,
+        "expanded_correct": 3,
+        "accuracy": 0.42857142857142855
+      },
+      {
+        "low": 8192,
+        "high_exclusive": 16385,
+        "count": 10,
+        "expanded_correct": 2,
+        "accuracy": 0.2
+      }
+    ],
+    "cumulative_budgets": [
+      {
+        "max_observed_tokens": 256,
+        "finished_at_or_below": 1,
+        "expanded_correct": 1,
+        "full_denominator": 378,
+        "rate": 0.0026455026455026454
+      },
+      {
+        "max_observed_tokens": 512,
+        "finished_at_or_below": 36,
+        "expanded_correct": 31,
+        "full_denominator": 378,
+        "rate": 0.082010582010582
+      },
+      {
+        "max_observed_tokens": 1024,
+        "finished_at_or_below": 200,
+        "expanded_correct": 162,
+        "full_denominator": 378,
+        "rate": 0.42857142857142855
+      },
+      {
+        "max_observed_tokens": 2048,
+        "finished_at_or_below": 338,
+        "expanded_correct": 251,
+        "full_denominator": 378,
+        "rate": 0.6640211640211641
+      },
+      {
+        "max_observed_tokens": 4096,
+        "finished_at_or_below": 361,
+        "expanded_correct": 261,
+        "full_denominator": 378,
+        "rate": 0.6904761904761905
+      },
+      {
+        "max_observed_tokens": 8192,
+        "finished_at_or_below": 368,
+        "expanded_correct": 264,
+        "full_denominator": 378,
+        "rate": 0.6984126984126984
+      },
+      {
+        "max_observed_tokens": 16384,
+        "finished_at_or_below": 378,
+        "expanded_correct": 266,
+        "full_denominator": 378,
+        "rate": 0.7037037037037037
+      }
+    ]
+  },
+  "all": {
+    "attempts": 542,
+    "base_passes": 511,
+    "base_failures": 31,
+    "base_pass_at_1": 0.9428044280442804,
+    "expanded_passes": 414,
+    "expanded_failures": 128,
+    "expanded_pass_at_1": 0.7638376383763837,
+    "base_pass_expanded_fail": 97,
+    "generation_seconds": 9327.069454699842,
+    "generated_tokens": 730352,
+    "time_per_task_s": {
+      "mean": 17.20861523007351,
+      "median": 12.067697949998546,
+      "min": 2.8800121000022045,
+      "p10": 6.73152436000164,
+      "p25": 8.773101900000256,
+      "p75": 16.47446229999514,
+      "p90": 25.039343559999544,
+      "p95": 37.976999399997986,
+      "p99": 154.42421552100078,
+      "max": 228.39345740000135
+    },
+    "generated_tokens_per_task": {
+      "mean": 1347.5129151291512,
+      "median": 931.5,
+      "min": 172,
+      "p10": 492.5,
+      "p25": 679.25,
+      "p75": 1306.0,
+      "p90": 1936.1000000000013,
+      "p95": 3043.9499999999985,
+      "p99": 16384.0,
+      "max": 16384
+    },
+    "end_to_end_tps": 78.30455252286997,
+    "decode_tps_weighted": 83.51722623139325,
+    "median_server_decode_tps": 85.62615033066092,
+    "base_correct_per_hour": 197.23236853061485,
+    "expanded_correct_per_hour": 159.79295610895213,
+    "tokens_per_base_correct": 1429.2602739726028,
+    "tokens_per_expanded_correct": 1764.1352657004832,
+    "failure_classes": {
+      "passed": 414,
+      "incorrect_result": 67,
+      "runtime_exception": 51,
+      "official_failure_unresolved": 2,
+      "output_budget": 7,
+      "non_executable_definition": 1
+    },
+    "official_timeout_tasks": 0,
+    "diagnostic_timeout_tasks": 2,
+    "infra_failures": 0,
+    "budget_exhaustions": 7,
+    "capped_tokens": 114688,
+    "capped_seconds": 1335.4514888999984,
+    "length_bins": [
+      {
+        "low": 0,
+        "high_exclusive": 512,
+        "count": 62,
+        "expanded_correct": 58,
+        "accuracy": 0.9354838709677419
+      },
+      {
+        "low": 512,
+        "high_exclusive": 1024,
+        "count": 249,
+        "expanded_correct": 210,
+        "accuracy": 0.8433734939759037
+      },
+      {
+        "low": 1024,
+        "high_exclusive": 2048,
+        "count": 185,
+        "expanded_correct": 128,
+        "accuracy": 0.6918918918918919
+      },
+      {
+        "low": 2048,
+        "high_exclusive": 4096,
+        "count": 27,
+        "expanded_correct": 13,
+        "accuracy": 0.48148148148148145
+      },
+      {
+        "low": 4096,
+        "high_exclusive": 8192,
+        "count": 9,
+        "expanded_correct": 3,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "low": 8192,
+        "high_exclusive": 16385,
+        "count": 10,
+        "expanded_correct": 2,
+        "accuracy": 0.2
+      }
+    ],
+    "cumulative_budgets": [
+      {
+        "max_observed_tokens": 256,
+        "finished_at_or_below": 3,
+        "expanded_correct": 3,
+        "full_denominator": 542,
+        "rate": 0.005535055350553505
+      },
+      {
+        "max_observed_tokens": 512,
+        "finished_at_or_below": 65,
+        "expanded_correct": 60,
+        "full_denominator": 542,
+        "rate": 0.11070110701107011
+      },
+      {
+        "max_observed_tokens": 1024,
+        "finished_at_or_below": 311,
+        "expanded_correct": 268,
+        "full_denominator": 542,
+        "rate": 0.4944649446494465
+      },
+      {
+        "max_observed_tokens": 2048,
+        "finished_at_or_below": 496,
+        "expanded_correct": 396,
+        "full_denominator": 542,
+        "rate": 0.7306273062730627
+      },
+      {
+        "max_observed_tokens": 4096,
+        "finished_at_or_below": 523,
+        "expanded_correct": 409,
+        "full_denominator": 542,
+        "rate": 0.7546125461254612
+      },
+      {
+        "max_observed_tokens": 8192,
+        "finished_at_or_below": 532,
+        "expanded_correct": 412,
+        "full_denominator": 542,
+        "rate": 0.7601476014760148
+      },
+      {
+        "max_observed_tokens": 16384,
+        "finished_at_or_below": 542,
+        "expanded_correct": 414,
+        "full_denominator": 542,
+        "rate": 0.7638376383763837
+      }
+    ]
+  }
+}
