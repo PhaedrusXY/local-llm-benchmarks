@@ -32,6 +32,14 @@ GitHub graded HumanEval+ v0.1.10 and MBPP+ v0.2.0 using the pinned EvalPlus sour
 
 The EvalPlus leaderboard reports **87.2% HumanEval+ and 72.2% MBPP+** for GPT-4o (August 2024), and **81.7% and 74.3%** for Claude Sonnet 3.5 (June 2024). These are historical external results. The leaderboard uses greedy decoding and describes 399 hand-verified MBPP tasks. This run used seeded sampling, reasoning tokens and 378 verified MBPP IDs. Public benchmark exposure, prompts, inference settings and host differences limit quantitative comparisons. The results measure standalone Python function writing. They do not establish equivalent agent performance or predict Unreal Engine build success. A common preconversion checkpoint for IQ3 and NVFP4 was not verified. [EvalPlus leaderboard protocol](https://evalplus.github.io/leaderboard.html) · [Revision-pinned leaderboard data](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json)
 
+## Agent deployment implications (preliminary)
+
+The completed IQ3 data suggest a useful starting point for bounded local-agent assignments: **4,096 generated tokens** as the standard escalation threshold, with 2,048 for routine tasks and 8,192 for more complex subtasks.
+
+Retrospectively, 4,096 tokens covers 409 of the 414 expanded-test successes (98.8%) and would save an estimated 22.0 minutes under a constant-decode-rate approximation. A 2,048-token threshold covers 396 successes (95.7%) with an estimated 34.1 minutes saved. Neither threshold has been tested in a new capped run; harder problems tend to elicit more tokens, and tool-using agents differ from single-turn function generation.
+
+We propose a supervisor-managed cumulative token budget, independent verification, stall detection and safe escalation with partial work preserved. The policy and the reduced-budget/adaptive follow-up experiment are documented in [Agent budget and escalation policy](methodology/agent-budget-policy.md). Reproduce the retrospective estimates with `python scripts/retrospective_budget.py`. No changes to the frozen IQ3 run or ongoing NVFP4 protocol are implied.
+
 ## Reproduce or extend the run
 
 Open **Actions → Grade frozen submissions → Run workflow**, choose `qwen4-iq3-20261211` and select both suites or one. The workflow verifies both dataset hashes and both frozen submission files before scoring. Each invocation retains its own artifact. To rebuild the analysis after downloading and extracting the artifact, run `python scripts/analyze.py /path/to/extracted-artifact qwen4-iq3-20261211` from the checkout. [Full instructions and attribution](methodology/README.md) · [Frozen submissions](submissions/qwen4-iq3-20261211) · [Machine-readable summary](results/qwen4-iq3-20261211/48889614299-1/summary.json) · [Figure specification](figures/qwen4-iq3-20261211/48889614299-1.vl.json)
