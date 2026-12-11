@@ -1,0 +1,49 @@
+name: Grade frozen submissions
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Frozen submission directory
+        required: true
+        default: qwen4-iq3-20261211
+        type: string
+      suite:
+        description: Suite to grade
+        default: all
+        required: true
+        type: choice
+        options: [all, humaneval, mbpp]
+  push:
+    branches: [main]
+    paths: ['requests/iq3-20261211.json']
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MODEL: ${{ inputs.model || 'qwen4-iq3-20261211' }}
+      SUITE: ${{ inputs.suite || 'all' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: evalplus/evalplus
+          ref: 26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
+          path: .grader/evalplus
+          persist-credentials: false
+      - name: Run controls and grade
+        run: python3 scripts/grade.py "$MODEL" "$SUITE"
+      - name: Preserve official evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evalplus-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 90
