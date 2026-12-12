@@ -1,0 +1,30 @@
+{
+  "humaneval": {
+    "base": {
+      "local_passes": 159,
+      "cloud_passes": 159,
+      "local_only": [],
+      "cloud_only": []
+    },
+    "expanded": {
+      "local_passes": 148,
+      "cloud_passes": 148,
+      "local_only": [],
+      "cloud_only": []
+    }
+  },
+  "mbpp": {
+    "base": {
+      "local_passes": 352,
+      "cloud_passes": 352,
+      "local_only": [],
+      "cloud_only": []
+    },
+    "expanded": {
+      "local_passes": 266,
+      "cloud_passes": 266,
+      "local_only": [],
+      "cloud_only": []
+    }
+  }
+}

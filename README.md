@@ -4,7 +4,7 @@ Reproducible programming benchmarks for locally served models. Each published ru
 
 ## Preliminary IQ3 results
 
-Qwen4-35B-A3B GSQ–RCO IQ3_XXS solved **148/164 HumanEval+ tasks** and **266/378 MBPP+ tasks**. The submissions were generated locally and graded on a GitHub-hosted Linux runner. The paired IQ3–NVFP4 comparison and independent local grading are separate experiments in progress. [Completed Actions run](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299) · [Download the official grader artifact](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299/artifacts/16576696508)
+Qwen4-35B-A3B GSQ–RCO IQ3_XXS solved **148/164 HumanEval+ tasks** and **266/378 MBPP+ tasks**. The submissions were generated locally and graded on a GitHub-hosted Linux runner. An independent local WSL 2 run subsequently confirmed every original and expanded IQ3 task outcome. The public tables below report the GitHub-hosted IQ3 grade. [Task-level agreement across hosts](results/qwen4-iq3-20261211/48889614299-1/local-confirmation.json) [Completed Actions run](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299) · [Download the official grader artifact](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299/artifacts/16576696508)
 
 | Suite | Original pass@1 | Expanded pass@1 | Expanded passes per generation hour |
 | --- | ---: | ---: | ---: |
