@@ -1,0 +1,34 @@
+{
+  "difference": "NVFP4 minus IQ3 generated tokens including reasoning and final output",
+  "method": "Paired nonparametric percentile bootstrap within each scored suite, in frozen task order",
+  "seed_per_suite": 20261211,
+  "replicates_per_suite": 20000,
+  "rng": "NumPy default_rng (PCG64)",
+  "original_numpy_version": "2.5.5",
+  "suites": {
+    "humaneval": {
+      "pairs": 164,
+      "nvfp4_shorter": 98,
+      "nvfp4_longer": 66,
+      "tied": 0,
+      "mean_difference": 87.1219512195122,
+      "median_difference": -67.0,
+      "mean_difference_bootstrap_ci95": [
+        -40.06737804878049,
+        238.07439024390231
+      ]
+    },
+    "mbpp": {
+      "pairs": 378,
+      "nvfp4_shorter": 196,
+      "nvfp4_longer": 180,
+      "tied": 2,
+      "mean_difference": -18.40740740740741,
+      "median_difference": -8.0,
+      "mean_difference_bootstrap_ci95": [
+        -175.39900793650793,
+        138.19999999999987
+      ]
+    }
+  }
+}

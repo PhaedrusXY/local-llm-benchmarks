@@ -1,0 +1,66 @@
+{
+  "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "evalplus_git": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+  "dataset_versions": {
+    "humaneval": "v0.1.10",
+    "mbpp": "v0.2.0"
+  },
+  "original_manifest_sha256": "35d8804891259ce13a1dfcc8e67c7344bb58b62d2f9e3c02f11b4ba93f52463c",
+  "local_grading_host": {
+    "ServerVersion": "29.10.1",
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "OperatingSystem": "Docker Desktop",
+    "MemTotal": 33532358656,
+    "NCPU": 24,
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "ContainersRunning": 0
+  },
+  "batches": {
+    "iq3": {
+      "id": "A-20261212T013644092329Z",
+      "suites": {
+        "humaneval": {
+          "official_results_sha256": "71ed85d51b741b935c344927aea35a75df6d8dac6d38e24c7f8adc262d6f5ed5",
+          "original_samples_sha256": "cc9d89af08a60e442d9ef2761189d95f8338d543cf48565e70d61c919193e849",
+          "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f"
+        },
+        "mbpp": {
+          "official_results_sha256": "3808dbe6f2026c4334f3632b5b2e1ffd655b6fb088a47bbb75c02145d2edfcb7",
+          "original_samples_sha256": "6489b8e3946c0650318bb6328da05586768c70b52fe23bf2cebf2ed5b47cd6e9",
+          "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad"
+        }
+      }
+    },
+    "nvfp4": {
+      "id": "B-20261212T013822876844Z",
+      "suites": {
+        "humaneval": {
+          "official_results_sha256": "c3ce152fcce1154e167c10670f36a75d1983be9300eef2f0d7afd5372b6dd1e1",
+          "original_samples_sha256": "bd634f6de7ad18b303c4a18f3c613c87c7819fe9e76b0a2d6c209194462b7757",
+          "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f"
+        },
+        "mbpp": {
+          "official_results_sha256": "4923e1d7478d9355313d7d02129c3494b69e7c6d696c56132f593a6a053bd67f",
+          "original_samples_sha256": "f7e7f1e2870757dcdaec863fe0001178d1c03b70c76062bd87c8fbc24d3de088",
+          "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad"
+        }
+      }
+    },
+    "controls": {
+      "id": "controls-20261211T191928133657Z",
+      "suites": {
+        "humaneval": {
+          "official_results_sha256": "73dbe11429be82f76e6ea77d15d91f0e8cddad56c13ba01dd81b7bd1f4600295",
+          "original_samples_sha256": "98d77d7eadc678c54260c42e1733e331e60d924a6ab2503902894bd060fca201",
+          "dataset_sha256": "5f7f6bdbbf36f6e7b57f2dca314e3e8ab949ff5e21254d9ab2e4a91fbe9fd2de"
+        },
+        "mbpp": {
+          "official_results_sha256": "0599b33ede2dff91f8dea130a534b231968ad145401983b1bc00f854917dd32d",
+          "original_samples_sha256": "13b2bf19265bd4bf610f022115dfb812458fad6b55c619017e801cc6e82dbdf6",
+          "dataset_sha256": "6f30d2e9e19cc6bf788ce8ac314919f4e0c2e2038144582bbbd972a72eb2a0d3"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,43 @@
 # From benchmark results to a local-agent escalation policy
 
+## Current recommendation after paired grading
+
+Use **NVFP4 at 16,384 generated tokens as the provisional first worker** for accuracy-sensitive bounded tasks. Give the worker a concrete acceptance check before it starts. When that check is strong enough to decide the task and NVFP4 fails it, allow **one automatic IQ3 attempt**, check the new candidate independently, and send at most one unresolved handoff to the supervisor. The goal is a verified answer with few manual decisions. A model returning code or agreeing with another model does not verify it.
+
+The evidence is modest. NVFP4 delivered code on 540/542 tasks and passed 419/542 expanded tests. IQ3 delivered code on 535/542 and passed 414/542. The five additional observed passes do not establish a statistically superior model. IQ3 delivered 159.8 expanded passes per generation hour and NVFP4 delivered 117.6. A throughput-focused queue can favor IQ3. This recommendation gives more weight to completion and the number of attempts requiring follow-up. [Paired summary](../results/paired-20261211/summary.json)
+
+### What changes a routing decision?
+
+Each row below replays **the same two already-generated candidates per task** with a different acceptance rule. Accept a primary that clears the indicated check. Otherwise, try the alternate and accept it only if it clears the same check. “Correct” means passing the full expanded tests. An abstention means both candidates failed the router's check. An incorrect acceptance counts a candidate that cleared the check but failed expanded tests. These are pooled counts for the 542 matched tasks.
+
+| Acceptance signal | First worker | Alternate attempts | Correct | Incorrect acceptances | Abstentions | Summed generation hours |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Any extracted final code | NVFP4 | 2 | 419 | 121 | 2 | 3.66 |
+| Any extracted final code | IQ3 | 7 | 417 | 123 | 2 | 2.95 |
+| Original tests pass | NVFP4 | 32 | 429 | 100 | 13 | 4.00 |
+| Original tests pass | IQ3 | 31 | 431 | 98 | 13 | 3.23 |
+| Expanded tests pass, perfect hindsight | NVFP4 | 123 | 448 | 0 | 94 | 4.46 |
+| Expanded tests pass, perfect hindsight | IQ3 | 128 | 448 | 0 | 94 | 4.05 |
+
+The two full attempts were made separately in model batches on the same machine. The time column sums the recorded primary times plus the alternate times only for tasks routed to the alternate. It excludes loading and switching models, running tests, repairs and supervising. The experiment measured neither a live cascade nor supervisor interventions. [Paired task rows](../results/paired-20261211/paired-tasks.csv)
+
+- **Strong acceptance check.** Where a meaningful local build and task-specific tests can decide a narrow contract, try NVFP4 first. With a hypothetical perfect check, its 123 initial failures sent five fewer tasks to the alternate than IQ3-first. IQ3 rescued 29 of those 123. In reverse, NVFP4 rescued 34 of IQ3's 128 failures. Either order reached **448/542 (82.7%)**, leaving the same 94 for further work. This is the observed two-answer ceiling. A real check must demonstrate its false-accept rate on held-out cases before relying on this routing rule for unattended acceptance.
+- **Weak check.** The original tests provide a concrete example. IQ3-first happened to return two more correct answers than NVFP4-first, and both routes still accepted roughly 100 answers that failed expanded tests. Use a weak check to catch obvious faults or trigger a bounded alternate attempt. For consequential changes, add an independent edge-case, integration or invariant check before acceptance. Lower handoff counts alone would hide those wrong acceptances.
+- **No adequate check.** Use NVFP4 for a reviewable draft when the scope is clear. Seek the missing acceptance criterion once if correctness cannot be decided locally. A second opinion by itself does not tell the supervisor which implementation to accept. Both NVFP4 budget exhaustions were shared by IQ3, so switching only on NVFP4 truncation rescued zero of those two cases.
+
+The extraction counts include any nonempty candidate. A static check for the required entry-point name found **535 IQ3 and 538 NVFP4** submissions with that name bound. NVFP4's extracted files for MBPP/274 and MBPP/603 contained only imports. Under a missing-entry-point trigger, IQ3 recovered none of the four NVFP4 cases on expanded tests, while NVFP4 recovered three of IQ3's seven. Count valid aliases as bindings. Binding establishes the name's presence; acceptance still needs an independent behavior check.
+
+### Budget and supervisor handoff
+
+1. For reliability-sensitive work, provision the tested **16,384 combined reasoning/output tokens** for an initial bounded attempt. Use 2,048, 4,096 and 8,192 as accounting checkpoints. Crossing one alone requires no supervisor interaction. At 2,048, the observed expanded successes retained were 396/414 for IQ3 and 383/419 for NVFP4. At 4,096, they were 409/414 and 413/419. At 8,192, they were 412/414 and 415/419. Smaller-cap deployments require fresh trials because the cap can change the response. [Budget curves](../results/paired-20261211/budget-curves.csv)
+2. Where the assignment permits an automatic fallback, reserve **up to two 16,384-token attempts**, or 32,768 generated tokens total. This is a proposed cumulative assignment allowance, separate from a model's per-request context window. Both attempts, all tool-call generations and any explicit extension belong to the same ledger. An alternate attempt should use a clean snapshot of the same requirement. A retry supplied with failing tests, edited prompts or the first candidate is a different intervention that needs separate measurement.
+3. Return a passing result and its independent verification automatically when authorized. If the permitted attempts exhaust their budget, a blocker needs authority beyond the assignment, or neither candidate satisfies the acceptance check, send one handoff with the requirement, candidate artifacts, failing evidence, consumed budget and remaining decision. Preserve good partial work. Use a queue or batch of fallback tasks when deadlines allow to reduce model reloads. The benchmark did not measure interleaved switching.
+4. Validate this policy on representative tasks, including multi-file changes and Unreal builds. Log first-pass verified accuracy, final verified accuracy, false accepts on held-out tests, unresolved tasks, supervisor touches per 100 assignments, time spent supervising and total time including checks and model switches. Compare fixed NVFP4, fixed IQ3 and both routing orders on the same tasks and seeds. Use accepted work per hour as a secondary metric.
+
+### Earlier IQ3-only proposal
+
+The following is the original preliminary policy. The paired recommendation above updates the default worker, budget and fallback order. The earlier evidence, enforcement notes and proposed trials are preserved for comparison.
+
 **Status:** Preliminary analysis of the completed IQ3 run (December 11, 2026). NVFP4 comparison and independent reduced-budget trials are pending. This is a proposed deployment policy, not a claim that the policy has already been implemented or validated.
 
 ## Evidence

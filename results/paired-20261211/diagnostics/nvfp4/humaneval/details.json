@@ -1,0 +1,17 @@
+{
+  "HumanEval/32": "returned_on_failed_input",
+  "HumanEval/55": "call_error/TypeError",
+  "HumanEval/88": "returned_on_failed_input",
+  "HumanEval/91": "returned_on_failed_input",
+  "HumanEval/95": "returned_on_failed_input",
+  "HumanEval/99": "returned_on_failed_input",
+  "HumanEval/116": "returned_on_failed_input",
+  "HumanEval/124": "returned_on_failed_input",
+  "HumanEval/132": "returned_on_failed_input",
+  "HumanEval/134": "returned_on_failed_input",
+  "HumanEval/141": "returned_on_failed_input",
+  "HumanEval/145": "returned_on_failed_input",
+  "HumanEval/151": "returned_on_failed_input",
+  "HumanEval/160": "call_error/NameError",
+  "HumanEval/162": "call_error/AttributeError"
+}

@@ -1,0 +1,42 @@
+{
+  "configuration": "qwen4-nvfp4-20261211",
+  "model": "hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf",
+  "weights": {
+    "_tag": "Added",
+    "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+    "commit": "6205f4e2717c518d64219e7e67013b1553b12290"
+  },
+  "drafter": {
+    "_tag": "HuggingFace",
+    "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+    "commit": "6205f4e2717c518d64219e7e67013b1553b12290",
+    "path": "Qwen4-35B-A3B-DFlash2-BF16.gguf"
+  },
+  "drafter_method": "DFlash2 BF16",
+  "block_size": 8,
+  "magnitude_version": "0.3.25",
+  "context": 32768,
+  "request": {
+    "reasoning_effort": "high",
+    "max_tokens": 16384,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 424242,
+    "stream": false
+  },
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "NumberOfLogicalProcessors": 24
+  },
+  "gpu": {
+    "Name": "NVIDIA GeForce RTX 4070",
+    "DriverVersion": "32.0.16.1088"
+  },
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "host_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "source_manifest_sha256": "35d8804891259ce13a1dfcc8e67c7344bb58b62d2f9e3c02f11b4ba93f52463c"
+}

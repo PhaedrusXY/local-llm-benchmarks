@@ -2,6 +2,17 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Final paired results · IQ3_XXS and NVFP4
+
+On the same 542 tasks, NVFP4 passed **419** expanded tests (77.3%) and IQ3_XXS passed **414** (76.4%). There were 385 passes in common, 29 IQ3-only passes, 34 NVFP4-only passes and 94 shared failures. A perfect selector could reach **448/542 (82.7%)**. The exact paired tests did not establish an accuracy advantage on either suite.
+
+| Tested configuration | HumanEval+ | MBPP+ | Expanded correct/hour | Cap exhaustions |
+| --- | ---: | ---: | ---: | ---: |
+| IQ3_XXS | 148/164 | 266/378 | 159.8 | 7 |
+| NVFP4 | 149/164 | 270/378 | 117.6 | 2 |
+
+For assignments where verified completion matters more than speed, the proposed policy starts with NVFP4 and allows one IQ3 fallback after an independent acceptance check fails. The observed advantage in nonempty completion is small, and the number of supervisor interventions was not measured. The full report includes original-test scores, paired intervals, observed token-budget curves, timing percentiles and failure cases. [Final analysis and figures](reports/paired-20261211.md) · [Updated escalation policy](methodology/agent-budget-policy.md) · [Machine-readable results](results/paired-20261211) · [Independent failure analysis](reports/paired-failure-analysis.md)
+
 ## Preliminary IQ3 results
 
 Qwen4-35B-A3B GSQ–RCO IQ3_XXS solved **148/164 HumanEval+ tasks** and **266/378 MBPP+ tasks**. The submissions were generated locally and graded on a GitHub-hosted Linux runner. An independent local WSL 2 run subsequently confirmed every original and expanded IQ3 task outcome. The public tables below report the GitHub-hosted IQ3 grade. [Task-level agreement across hosts](results/qwen4-iq3-20261211/48889614299-1/local-confirmation.json) [Completed Actions run](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299) · [Download the official grader artifact](https://github.com/PhaedrusXY/local-llm-benchmarks/actions/runs/48889614299/artifacts/16576696508)
