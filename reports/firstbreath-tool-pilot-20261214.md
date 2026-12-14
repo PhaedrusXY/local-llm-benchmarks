@@ -1,0 +1,39 @@
+# FirstBreath supervised tool pilot
+
+December 14, 2026. Five of eight scored assignments produced independently verified implementations. Three passed without supervisor correction. Two passed after one corrective message each, within their original allowances. The three full spatial assignments exhausted 4,000 tokens each. On the three matched NVFP4 tasks, both the archived one-response baseline and the tool pilot passed 1/3. In this pilot the exporter required feedback. [Per-turn usage, checks and artifact hashes](../results/firstbreath-tool-pilot-20261214/trials.json) · [Archived one-response experiment](https://github.com/PhaedrusXY/local-llm-benchmarks/blob/main/reports/firstbreath-worker-replays-20261214.md)
+
+| Model | Assignment | Input¹ | Generated | Calls | Worker elapsed² | Independent outcome |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| NVFP4 | Ledger exporter | 49,093 | 3,503 | 13 | 500.5 s | Passed original 8 checks and named helper after one correction |
+| NVFP4 | Recovery stations | 7,083 | 4,000 | 3 | 120.5 s | Useful partial, 9/13 checks in Unreal |
+| NVFP4 | Transfer-cover mesh | 23,643 | 4,000 | 6 | 127.7 s | Final file failed to parse. An earlier snapshot passed 4/7 |
+| NVFP4 | Screen-center function | 5,736 | 1,008 | 4 | 39.5 s | Passed 10/10 |
+| NVFP4 | Ring-stitching function | 6,475 | 1,094 | 4 | 42.9 s | Passed 4/4 |
+| NVFP4 | Unseen door-log formatter | 1,890 | 690 | 2 | 36.7 s | Passed 9/9 on its first edit |
+| IQ3_XXS | Transfer-cover mesh | 36,901 | 4,000 | 10 | 280.7 s | Repeatable geometry. Missing a required material group stopped further checks |
+| IQ3_XXS | Ring-stitching function | 13,081 | 857 | 9 | 197.0 s | Passed 4/4 after one supervisor redirection and a worker repair |
+
+¹ Sum of input tokens sent across turns, including repeated context and tool feedback. ² Time from assignment start to final handoff, including waits for corrective feedback. The data file separates inference, tool execution, independent grading and time until the grade was available.
+
+## What the worker could do
+
+The installed Codex CLI 0.177.3 supports a separate noninteractive process and explicit per-run model selection. Its documented command surface exposed no cumulative generated-token ceiling across tool turns. The pilot used the protocol's fallback. A supervisor-authored packet selected a local Magnitude model, supplied a file manifest and named editable outputs. The model could read files, write an artifact, replace one exact substring and execute the supplied development check. Each test ran in a network-disabled, unprivileged container with the assignment snapshot mounted read-only. Native UE 5.9 grading ran in a separate blank scratch project after source review. [Codex CLI reference](https://developers.openai.com/codex/cli/reference/) · [Supervised-worker protocol](https://github.com/PhaedrusXY/local-llm-benchmarks/blob/main/methodology/supervised-worker-interface.md)
+
+In the separate capability demonstration, NVFP4 read a fixture and starter, wrote its first edit, received a real failing assertion, patched the file and reran the test successfully. Four held-out cases also passed. The demonstration used 602 generated tokens and 8,089 input tokens. In the station trial, a fresh-process continuation at the exhausted budget was refused before inference. Both the receipt and the retained source stayed byte-identical.
+
+Both models served 32,768 tokens, used DFlash2 BF16 and Q8_0 n-gram tables, and received disabled reasoning with server-default sampling and no explicit seed. Responses contained no visible reasoning. The workstation used Magnitude 0.3.28 and one RTX 4070. Each call reserved the remaining allowance before submission and charged the server's combined completion count. All 59 requests, including the demonstration, matched native usage rows on model, input and generated tokens. Per-channel reasoning, text and tool-argument token splits were unavailable. A first IQ3_XXS preflight caught a stale public context advertisement and sent zero requests. Both original preferences were restored to 131,072. [Per-turn evidence](../results/firstbreath-tool-pilot-20261214/trials.json)
+
+## Corrections and supervision cost
+
+- The exporter's development check passed while real historical ledgers came back malformed. One 238-character message identified the verification-field type and first-seen ordering requirement. The worker's repair consumed 1,663 additional tokens and 77.6 seconds from feedback to handoff. A separately timed supervisor repair of the identical initial artifact passed the same checks in 19.3 seconds, including testing. Diagnosis was shared.
+- The first IQ3_XXS ring response spent 17 tokens announcing a file read and executed zero tools. One 225-character instruction prompted an actual read and edit. A failing development check then led the worker to fix the winding. Its original allowance covered both phases.
+- The full station worker never called its development check. Native grading found a missing locker face, an obscured receiving display, a misplaced input shelf and inadequate raised stretcher fabric. The NVFP4 full mesh regressed from a runnable, partially correct shape to an indentation error. Keeping every edit made the earlier version recoverable.
+- For the unseen formatter, the controller ran the development check immediately after the write and returned a green result for independent review. A direct cloud implementation, prepared before seeing local output and kept out of the worker packet, passed the same nine cases in 21.8 seconds. The local path took 36.7 seconds to handoff and 59.7 seconds to recorded independent acceptance, including scheduling.
+
+The eight scored assignments consumed 143,902 input and 19,152 generated tokens. The operator's switch to this investigation through final model restoration took 25m 36s. The capability demonstration through restoration took 20m 43s, including checks, switching and supervisor wait time. Recorded model stop and context commands totaled 61.6s within that window. Exact cloud tokens, monetary cost and active supervisor attention per phase were unavailable. Measured proxies include packet and reference sizes, development-check bytes, independent grader time, corrective-message lengths, two supervisor corrections and zero supervisor source edits to the scored candidates. The direct-control times cover implementation or repair through testing and exclude shared contract preparation. The effect on cloud cost remains unmeasured.
+
+## Workflow decision
+
+Delegate a small, executable function with its existing interface, coordinate conventions and one example. Attach development feedback to the write and hand a green check to the supervisor for independent acceptance. Use one specific correction on a useful implementation while tokens remain. Full scene layout, native API integration, topology and visual approval stay with the supervisor. Keep the one-response controller for simple drafts. The accepted local formatter now supplies the timestamped door-controller record in the playable game. After supervisor integration and a mounting-depth correction, the full 21-check Unreal route passed and the display was visually verified.
+
+The two geometry functions have smaller deliverables and different acceptance criteria from the full spatial tasks. Task selection, unseeded sampling, extra history in tool calls, the new formatter's automatic check and small sample size limit comparisons. IQ3_XXS used disabled reasoning here and Low in its archived one-shot baseline. The prior 24 trials were preserved. All 61 historical protected files and 153 archived replay artifacts matched before game integration. Intermediate implementations, diffs, tool results and task receipts were archived privately.

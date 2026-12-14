@@ -65,3 +65,7 @@ The target is verified development work per unit of **supervisor effort**, not j
 Read this protocol and the existing game project's AGENTS.md and delegation records. Preserve the completed replay experiment, then implement and smoke-test the bounded worker interface in scratch. Report the actual capabilities, enforcement and fixed task results before integrating it into the game. Keep a versioned task-packet template and worker configuration in the game repository after review, linking this note. Do not publish licensed asset files, private paths or raw sensitive logs. Preserve all prior results. Publish sanitized methods and data only with the project's existing publication authorization.
 
 This is a proposed protocol motivated by reported experience and published benchmark evidence, not a report of new measured agent performance.
+
+## December 14 tool pilot
+
+The bounded tool loop was implemented and tested on eight scored assignments and a separate repair demonstration. Its local formatter now supplies a playable door-controller clue. The report includes unsuccessful trials, two timed direct supervisor controls and per-turn usage matched against native receipts. [Pilot methodology and results](../reports/firstbreath-tool-pilot-20261214.md)
