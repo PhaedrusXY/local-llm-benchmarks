@@ -51,6 +51,12 @@ Retrospectively, 4,096 tokens covers 409 of the 414 expanded-test successes (98.
 
 We propose a supervisor-managed cumulative token budget, independent verification, stall detection and safe escalation with partial work preserved. The policy and the reduced-budget/adaptive follow-up experiment are documented in [Agent budget and escalation policy](methodology/agent-budget-policy.md). Reproduce the retrospective estimates with `python scripts/retrospective_budget.py`. No changes to the frozen IQ3 run or ongoing NVFP4 protocol are implied.
 
+## Supervised workers: next development experiment
+
+A subsequent Unreal Engine development session reported usable local contributions on three of eight assignments; five exhausted their output budgets. The worker was a one-shot API wrapper, not a tool-using coding agent. A narrower exporter specification subsequently passed checks at all three tested NVFP4 reasoning settings, while the original specification failed them. These are preliminary operator-reported observations, pending review of the complete task records.
+
+The next priority is a **tool-enabled local worker with precise task packets, incremental edits, independent tests, bounded feedback and a cumulative token ledger**, before expanding the model comparison. The game-development pilot uses the user's chosen 4,000-token allowance per assignment; this is not the 16,384-token EvalPlus protocol or a demonstrated optimal cap. The [worker-interface and delegation protocol](methodology/supervised-worker-interface.md) describes the proposed architecture and staged comparison. The earlier benchmark findings remain unchanged.
+
 ## Reproduce or extend the run
 
 Open **Actions → Grade frozen submissions → Run workflow**, choose `qwen4-iq3-20261211` and select both suites or one. The workflow verifies both dataset hashes and both frozen submission files before scoring. Each invocation retains its own artifact. To rebuild the analysis after downloading and extracting the artifact, run `python scripts/analyze.py /path/to/extracted-artifact qwen4-iq3-20261211` from the checkout. [Full instructions and attribution](methodology/README.md) · [Frozen submissions](submissions/qwen4-iq3-20261211) · [Machine-readable summary](results/qwen4-iq3-20261211/48889614299-1/summary.json) · [Figure specification](figures/qwen4-iq3-20261211/48889614299-1.vl.json)
