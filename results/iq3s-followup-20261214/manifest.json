@@ -1,0 +1,616 @@
+{
+  "description": "Failure-enriched diagnostic subset with historical performance controls",
+  "source_paired_csv_blob": "6512eee595fd914a4ad911fb22634b4fcbcbb239",
+  "source_paired_csv_sha256": "d5bdba1e85e3ec85ee803f8e8a97334dc69e88b148ae1ff4ae0fc398d0b3345f",
+  "historical_protocol_sha256": "5f5b25190c40a51cd1a2ec0bd0496a8208fa3af4dfa3bb1192b2d02c02712309",
+  "original_542_prompts_sha256": "3c49abf79de86eb829efd386678df7cacf1bcab721431c9a3f63ca4da4b11aa2",
+  "subset_prompts_jsonl_sha256": "706266f38f4c263ce3d1659c9abb8f9c8754d7b3ff7c07cba25002ae2d6bc20f",
+  "historical_subset_csv_sha256": "9aee7d94fb19c97bec775ea847dbe818cc7ebabdff49746cfd7bb1e7d78b539d",
+  "selection_salt": "iq3s-followup-20261214:",
+  "all_historical_length_tasks": [
+    "Mbpp/260",
+    "Mbpp/293",
+    "Mbpp/430",
+    "Mbpp/590",
+    "Mbpp/603",
+    "Mbpp/742",
+    "Mbpp/84"
+  ],
+  "cohort_definitions": {
+    "A": "neither_pass",
+    "B": "iq3_only",
+    "C": "nvfp4_only",
+    "D": "both_pass"
+  },
+  "requested": {
+    "reasoning_effort": "high",
+    "max_tokens": 16384,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 424242,
+    "stream": false
+  },
+  "order": "HumanEval then Mbpp, ascending numeric ID",
+  "tasks": [
+    {
+      "task_id": "HumanEval/32",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/39",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/55",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/65",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/66",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "HumanEval/76",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/88",
+      "suite": "humaneval",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/91",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/93",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/95",
+      "suite": "humaneval",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/99",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/112",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "HumanEval/114",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/115",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "HumanEval/116",
+      "suite": "humaneval",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/118",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "HumanEval/119",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "HumanEval/124",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/132",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/134",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/141",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/145",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/148",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "HumanEval/149",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "HumanEval/151",
+      "suite": "humaneval",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/160",
+      "suite": "humaneval",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/161",
+      "suite": "humaneval",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "HumanEval/162",
+      "suite": "humaneval",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "HumanEval/163",
+      "suite": "humaneval",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/3",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/4",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "Mbpp/6",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "Mbpp/7",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "Mbpp/8",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "Mbpp/9",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/84",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/138",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/139",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/168",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "Mbpp/170",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "Mbpp/171",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/172",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "Mbpp/255",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/256",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/260",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/278",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/293",
+      "suite": "mbpp",
+      "cohort": "C",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/294",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/410",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/415",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/427",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/430",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/432",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/439",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/440",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/441",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/445",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/448",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/451",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/453",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/459",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/590",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/593",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/597",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/599",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/600",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/602",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "Mbpp/603",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/604",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "Mbpp/605",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/606",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "Mbpp/607",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 4
+    },
+    {
+      "task_id": "Mbpp/608",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/620",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/622",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/624",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "Mbpp/626",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/629",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "Mbpp/630",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/632",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 3
+    },
+    {
+      "task_id": "Mbpp/633",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/637",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 2
+    },
+    {
+      "task_id": "Mbpp/638",
+      "suite": "mbpp",
+      "cohort": "B",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/639",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/735",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/739",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/742",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/762",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/765",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/769",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/771",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/781",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/785",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/790",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    },
+    {
+      "task_id": "Mbpp/792",
+      "suite": "mbpp",
+      "cohort": "D",
+      "historical_control_quartile": 1
+    },
+    {
+      "task_id": "Mbpp/794",
+      "suite": "mbpp",
+      "cohort": "A",
+      "historical_control_quartile": null
+    }
+  ]
+}
