@@ -2,6 +2,8 @@
 
 > **December 14 development update:** The 16,384-token recommendation below is derived from the standalone paired benchmark, not a validated game-agent budget. The current FirstBreath pilot deliberately uses a 4,000-token cumulative assignment allowance. Before changing models or raising that allowance, prioritize the [supervised worker interface and task-packet protocol](supervised-worker-interface.md), which specifies tool access, incremental implementation, independent checks and a staged comparison. Preserve the original benchmark and routing analysis.
 
+The completed [24-trial FirstBreath replay study](../reports/firstbreath-worker-replays-20261214.md) confirms that the one-shot 4,000-token condition can fail to deliver code on unfamiliar tasks. For the next tool-interface pilot, begin with NVFP4 reasoning disabled (subject to verified tool compatibility), preserve the 4,000-token allowance and independently test behavior. This is a provisional delivery-oriented mode, not a proven accuracy improvement. The 16,384-token benchmark-based recommendation below remains historical evidence.
+
 ## Current recommendation after paired grading
 
 Use **NVFP4 at 16,384 generated tokens as the provisional first worker** for accuracy-sensitive bounded tasks. Give the worker a concrete acceptance check before it starts. When that check is strong enough to decide the task and NVFP4 fails it, allow **one automatic IQ3 attempt**, check the new candidate independently, and send at most one unresolved handoff to the supervisor. The goal is a verified answer with few manual decisions. A model returning code or agreeing with another model does not verify it.
