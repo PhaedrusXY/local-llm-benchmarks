@@ -1,5 +1,10 @@
 # From benchmark results to a local-agent escalation policy
 
+## Current FirstBreath development budget
+
+Production tool-enabled work starts with 8,000 cumulative generated tokens. At 4,000 the local controller evaluates the saved edit and its development check. A localized failure can advance automatically to the remaining allowance. Early passes return for independent review. Repeated failures and inconclusive work return for a supervisory decision. The historical 4,000-token tool pilot and the standalone 16,384-token EvalPlus protocol retain their original limits. [Production procedure and pilot history](supervised-worker-interface.md)
+
+
 > **December 14 development update:** The 16,384-token recommendation below is derived from the standalone paired benchmark, not a validated game-agent budget. The current FirstBreath pilot deliberately uses a 4,000-token cumulative assignment allowance. Before changing models or raising that allowance, prioritize the [supervised worker interface and task-packet protocol](supervised-worker-interface.md), which specifies tool access, incremental implementation, independent checks and a staged comparison. Preserve the original benchmark and routing analysis.
 
 The completed [24-trial FirstBreath replay study](../reports/firstbreath-worker-replays-20261214.md) confirms that the one-shot 4,000-token condition can fail to deliver code on unfamiliar tasks. For the next tool-interface pilot, begin with NVFP4 reasoning disabled (subject to verified tool compatibility), preserve the 4,000-token allowance and independently test behavior. This is a provisional delivery-oriented mode, not a proven accuracy improvement. The 16,384-token benchmark-based recommendation below remains historical evidence.

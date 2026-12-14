@@ -1,5 +1,12 @@
 # Supervised local coding workers: interface and delegation protocol
 
+## Current FirstBreath production workflow
+
+New tool-enabled assignments receive 8,000 cumulative generated tokens, including reasoning, final text and tool arguments. The controller enforces a request boundary at 4,000. A passing development check hands the edit to the supervisor for independent acceptance. At the check-in, a saved edit with a localized failing assertion can continue under the same assignment and remaining allowance. Repeated identical failures, an inconclusive check or an absent edit return the tested revision for review. At 8,000 the controller hands off the available work. Record which checks passed at 4,000, which passed afterward, and how much supervision the accepted change took.
+
+The December 14 tool pilot below used 4,000 throughout. The production change has passed offline controller tests. Its effect on accepted game code per unit of cloud effort is still unmeasured.
+
+
 **Status: proposed engineering protocol, 2026-12-14.** Prioritize improving the worker interface and supervisor's task specification before searching for a better model. This note does not change the completed EvalPlus scores or claim that a new agent harness has been implemented or validated.
 
 ## Motivation and evidence
