@@ -1,0 +1,222 @@
+{
+  "benchmark": "Four-model full EvalPlus comparison",
+  "completed_at": "2026-12-15T06:58:20-05:00",
+  "attempted_per_model": 542,
+  "host": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "ram_bytes": 68719476736,
+    "ram_mt_s": 6000,
+    "os": "Microsoft Windows 11 Home",
+    "os_build": "26300",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "gpu_driver": "610.88",
+    "gpu_memory_mib": 12282
+  },
+  "protocol": {
+    "ordered_tasks_source": "../../methodology/evalplus.json",
+    "serialized_prompts_sha256": "3c49abf79de86eb829efd386678df7cacf1bcab721431c9a3f63ca4da4b11aa2",
+    "context_capacity_tokens": 32768,
+    "combined_generated_allowance_tokens": 16384,
+    "fresh_chat_per_task": true,
+    "scored_outputs_per_task": 1,
+    "scored_resubmissions": 0,
+    "tool_calls": false,
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "repetition_penalty": 1,
+      "seed": 424242
+    },
+    "model_order": [
+      "mellum",
+      "nvfp4",
+      "iq3-xxs",
+      "iq3-s"
+    ],
+    "continuation": {
+      "model": "mellum",
+      "reused_response_task": "HumanEval/111",
+      "previously_unattempted_tasks": 430,
+      "separate_warm_up": true,
+      "reason": "Ollama omitted its optional load_duration field"
+    }
+  },
+  "evaluator": {
+    "source_revision": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+    "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "datasets": [
+      {
+        "name": "humaneval",
+        "ids": 164,
+        "jsonl_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "version": "v0.1.10"
+      },
+      {
+        "name": "mbpp",
+        "ids": 378,
+        "jsonl_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+        "version": "v0.2.0"
+      }
+    ],
+    "execution": {
+      "platform": "linux/amd64",
+      "network": "none",
+      "container_root_read_only": true,
+      "cpus": 2,
+      "memory_gib": 6,
+      "pid_limit": 192,
+      "parallel_workers": 1,
+      "evalplus_process_memory_gib": 4,
+      "min_time_limit_seconds": 4,
+      "reference_time_factor": 4
+    }
+  },
+  "models": {
+    "mellum": {
+      "model": "Mellum2.1 Instruct Q4_K_M",
+      "served_model": "hf.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF:Q4_K_M",
+      "repository": "JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF",
+      "filename": "Mellum2.1-12B-A2.5B-Instruct-Q4_K_M.gguf",
+      "gguf_revision": "712cc868197a64856d3a46cde059c89989cdca23",
+      "gguf_sha256": "38bddfb1d61e8a57cb2b8c6a5abd0b5ea01f0402c664f06925cdacbe0e1d6183",
+      "ollama_digest": "ae9559075c7c0aab4512d921455a8db38dd4f75fa4c0e28ba4ae836b6f84ef22",
+      "runtime": "Ollama",
+      "runtime_version": "0.40.21",
+      "think": false,
+      "drafter": null,
+      "load_receipts": [
+        {
+          "context": 32768,
+          "load_ms": 2583.5243,
+          "size_vram": 8142213611
+        },
+        {
+          "context": 32768,
+          "load_ms": 9047.2945,
+          "size_vram": 8142213611
+        }
+      ]
+    },
+    "nvfp4": {
+      "model": "Qwen4-35B-A3B NVFP4",
+      "runtime": "Magnitude",
+      "runtime_version": "0.3.25",
+      "reasoning": "high",
+      "ngram_precision": "Q8_0",
+      "drafter": "DFlash2 BF16",
+      "speculative_block_size": 8,
+      "files": [
+        {
+          "role": "weight",
+          "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+          "filename": "NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf",
+          "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+          "sha256": "64fc380fa0dfd00e7499d8188d1465a36bfeb5a649d1a3564ad2f9e518c75960"
+        },
+        {
+          "role": "table",
+          "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+          "filename": "NVFP4/Qwen4-35B-A3B-NVFP4-00002-of-00002.gguf",
+          "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+          "sha256": "f80ab086850a8aa8e8090b7f0239155f695160f61fb1ff5a489c224d0428be56"
+        },
+        {
+          "role": "drafter",
+          "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+          "filename": "Qwen4-35B-A3B-DFlash2-BF16.gguf",
+          "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+          "sha256": "3e70eb0111259b934391ebe70ce2dbb4a9c59426ced9c1a03dd022c5e6f4729f"
+        }
+      ],
+      "load_receipts": [
+        {
+          "context": 32768,
+          "api_context": 32768,
+          "load_seconds": 54.0257769000018
+        }
+      ]
+    },
+    "iq3-xxs": {
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "runtime": "Magnitude",
+      "runtime_version": "0.3.25",
+      "reasoning": "high",
+      "ngram_precision": "Q8_0",
+      "drafter": "DFlash2 BF16",
+      "speculative_block_size": 8,
+      "files": [
+        {
+          "role": "weight",
+          "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+          "revision": "97be0ad8caca2bdc547333da095d8551bc8019c2",
+          "sha256": "187f5736fdbb6e5a9446ac3b84f3f161a5c031fb29ebd0d413d62b7ed3d5457d"
+        },
+        {
+          "role": "table",
+          "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "filename": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+          "revision": "97be0ad8caca2bdc547333da095d8551bc8019c2",
+          "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+        },
+        {
+          "role": "drafter",
+          "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+          "filename": "Qwen4-35B-A3B-DFlash2-BF16.gguf",
+          "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+          "sha256": "3e70eb0111259b934391ebe70ce2dbb4a9c59426ced9c1a03dd022c5e6f4729f"
+        }
+      ],
+      "load_receipts": [
+        {
+          "context": 32768,
+          "api_context": 32768,
+          "load_seconds": 57.28088589996332
+        }
+      ]
+    },
+    "iq3-s": {
+      "model": "Qwen4-35B-A3B IQ3_S",
+      "runtime": "Magnitude",
+      "runtime_version": "0.3.25",
+      "reasoning": "high",
+      "ngram_precision": "Q8_0",
+      "drafter": "DFlash2 BF16",
+      "speculative_block_size": 8,
+      "files": [
+        {
+          "role": "weight",
+          "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+          "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+          "sha256": "4177fa7433d4f4d98a079d2520ae85316151ed883b2a2f2fd1ab05d18c2d73c6"
+        },
+        {
+          "role": "table",
+          "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "filename": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+          "revision": "97be0ad8caca2bdc547333da095d8551bc8019c2",
+          "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+        },
+        {
+          "role": "drafter",
+          "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+          "filename": "Qwen4-35B-A3B-DFlash2-BF16.gguf",
+          "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+          "sha256": "3e70eb0111259b934391ebe70ce2dbb4a9c59426ced9c1a03dd022c5e6f4729f"
+        }
+      ],
+      "load_receipts": [
+        {
+          "context": 32768,
+          "api_context": 32768,
+          "load_seconds": 60.536494400002994
+        }
+      ]
+    }
+  },
+  "per_task_csv_sha256": "1ffa0b2151276fa15a65188b1f908923beff73f2987eddf845ba638891875708"
+}

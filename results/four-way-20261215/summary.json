@@ -1,0 +1,122 @@
+{
+  "models": {
+    "mellum": {
+      "generated": 542,
+      "length_stops": 1,
+      "graded": 542,
+      "base_pass": 479,
+      "expanded_pass": 432,
+      "request_seconds": 822.6085697007948,
+      "generated_tokens": 151676,
+      "decode_tokens_per_s": 191.6479704330284,
+      "end_to_end_tokens_per_s": 184.384171994669,
+      "suite_grades": {
+        "humaneval": {
+          "graded": 164,
+          "base_pass": 153,
+          "expanded_pass": 151
+        },
+        "mbpp": {
+          "graded": 378,
+          "base_pass": 326,
+          "expanded_pass": 281
+        }
+      }
+    },
+    "nvfp4": {
+      "generated": 542,
+      "length_stops": 5,
+      "graded": 542,
+      "base_pass": 515,
+      "expanded_pass": 423,
+      "request_seconds": 13269.147028600622,
+      "generated_tokens": 761095,
+      "decode_tokens_per_s": 60.01568448689547,
+      "end_to_end_tokens_per_s": 57.3582460394416,
+      "suite_grades": {
+        "humaneval": {
+          "graded": 164,
+          "base_pass": 160,
+          "expanded_pass": 150
+        },
+        "mbpp": {
+          "graded": 378,
+          "base_pass": 355,
+          "expanded_pass": 273
+        }
+      }
+    },
+    "iq3-xxs": {
+      "generated": 542,
+      "length_stops": 4,
+      "graded": 542,
+      "base_pass": 511,
+      "expanded_pass": 415,
+      "request_seconds": 8818.027634600294,
+      "generated_tokens": 723421,
+      "decode_tokens_per_s": 88.9329337491837,
+      "end_to_end_tokens_per_s": 82.03886741763328,
+      "suite_grades": {
+        "humaneval": {
+          "graded": 164,
+          "base_pass": 158,
+          "expanded_pass": 147
+        },
+        "mbpp": {
+          "graded": 378,
+          "base_pass": 353,
+          "expanded_pass": 268
+        }
+      }
+    },
+    "iq3-s": {
+      "generated": 542,
+      "length_stops": 4,
+      "graded": 542,
+      "base_pass": 510,
+      "expanded_pass": 407,
+      "request_seconds": 8848.579986800614,
+      "generated_tokens": 682155,
+      "decode_tokens_per_s": 82.64720467180139,
+      "end_to_end_tokens_per_s": 77.09203070069633,
+      "suite_grades": {
+        "humaneval": {
+          "graded": 164,
+          "base_pass": 158,
+          "expanded_pass": 148
+        },
+        "mbpp": {
+          "graded": 378,
+          "base_pass": 352,
+          "expanded_pass": 259
+        }
+      }
+    }
+  },
+  "overlap_order": [
+    "mellum",
+    "nvfp4",
+    "iq3-xxs",
+    "iq3-s"
+  ],
+  "fully_matched_tasks": 542,
+  "expanded_pass_patterns": {
+    "1000": 23,
+    "1001": 9,
+    "1010": 8,
+    "1011": 10,
+    "1100": 7,
+    "1101": 14,
+    "1110": 19,
+    "1111": 342,
+    "0000": 57,
+    "0111": 20,
+    "0001": 6,
+    "0110": 10,
+    "0010": 3,
+    "0100": 8,
+    "0101": 3,
+    "0011": 3
+  },
+  "hindsight_union": 485
+}

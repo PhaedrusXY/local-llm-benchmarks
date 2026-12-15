@@ -2,6 +2,10 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Four-model full EvalPlus · December 15, 2026
+
+Mellum2.1 Instruct, NVFP4, IQ3_XXS, and IQ3_S completed the same 542 tasks per model. Expanded-test passes were 432, 423, 415, and 407 respectively. [Report](reports/four-way-20261215.md) · [Per-task CSV](results/four-way-20261215/task-results.csv) · [Summary and configuration](results/four-way-20261215)
+
 ## Final paired results · IQ3_XXS and NVFP4
 
 On the same 542 tasks, NVFP4 passed **419** expanded tests (77.3%) and IQ3_XXS passed **414** (76.4%). There were 385 passes in common, 29 IQ3-only passes, 34 NVFP4-only passes and 94 shared failures. A perfect selector could reach **448/542 (82.7%)**. The exact paired tests did not establish an accuracy advantage on either suite.
