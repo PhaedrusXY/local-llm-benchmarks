@@ -1,5 +1,7 @@
 # Supervised local coding workers: interface and delegation protocol
 
+The active development policy is documented in [Mellum supervision](mellum-supervision.md). The procedures below describe the historical Magnitude tool pilot and its experimental controls.
+
 ## Current FirstBreath production workflow
 
 New tool-enabled assignments receive 8,000 cumulative generated tokens, including reasoning, final text and tool arguments. The controller enforces a request boundary at 4,000. A passing development check hands the edit to the supervisor for independent acceptance. At the check-in, a saved edit with a localized failing assertion can continue under the same assignment and remaining allowance. Repeated identical failures, an inconclusive check or an absent edit return the tested revision for review. At 8,000 the controller hands off the available work. Record which checks passed at 4,000, which passed afterward, and how much supervision the accepted change took.

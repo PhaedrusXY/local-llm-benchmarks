@@ -1,0 +1,86 @@
+{
+  "mellum_thinking": {
+    "options": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "seed": 424242,
+      "num_ctx": 32768,
+      "num_predict": 16384
+    },
+    "gguf_repository": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+    "gguf_revision": "42f68c5f53975b7b88bd6dca61161ae88dc3c149",
+    "filename": "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf",
+    "gguf_bytes": 8071295264,
+    "gguf_sha256": "ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755",
+    "architecture": "mellum",
+    "quantization": "Q4_K_M",
+    "served_context_tokens": 32768,
+    "tokenizer_repository": "JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+    "tokenizer_revision": "92ddae9fc7665e9f801d141d2e5a6b2caf2460c4",
+    "tokenizer_filename": "tokenizer.json",
+    "tokenizer_bytes": 7091587,
+    "tokenizer_git_blob": "6d5c16d2f9452829c41ad4441f9e0c89833d5ef4",
+    "ollama_version": "0.40.21",
+    "available_bytes_before_queue": 1343714283520,
+    "reasoning": "Thinking checkpoint, embedded GGUF renderer, think=true",
+    "drafter": null,
+    "renderer": "gguf_chat_template",
+    "registry_default_responses_excluded": 33
+  },
+  "install_verification": {
+    "registered": {
+      "name": "hf.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF:Q4_K_M",
+      "model": "hf.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF:Q4_K_M",
+      "modified_at": "2026-12-15T12:01:14.5288688-05:00",
+      "size": 8071297424,
+      "digest": "df6baa3ade7e3ed815ca2ce2d7553867ff423ad178806dda9788b25dc34db0d0",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "mellum",
+        "families": [
+          "mellum"
+        ],
+        "parameter_size": "12.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 2304,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ]
+    },
+    "verified_weight_sha256": "ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755",
+    "verified_bytes": 8071295264,
+    "manifest_sha256": "9a51c49de3ccf86d75e402921b18db6cacb7f5abd0e567080bbbac3d709adef3",
+    "instruct_digest_before_and_after": "ae9559075c7c0aab4512d921455a8db38dd4f75fa4c0e28ba4ae836b6f84ef22",
+    "ollama_version": "0.40.21",
+    "template_sha256": "4593a34d52f3364ac13ce57f4bea5688924e8942da6df8201e411db17e729f48"
+  },
+  "runtime": {
+    "context": 32768,
+    "size_vram": 8142213611,
+    "first_request_load_ms": 4609.5765,
+    "native_separate_thinking": true,
+    "renderer": "gguf_chat_template"
+  },
+  "prior_seven_results_sha256": "316f669d76c1a2cdcfbf4078a3164e5c4c5fba7a33d39ac0846428ace126f59c",
+  "per_task_csv_sha256": "f43f8cea3e19a7997202cc530bff5a74618476ab375b823a214a1c214795ff8c",
+  "prompt_sha256": "3c49abf79de86eb829efd386678df7cacf1bcab721431c9a3f63ca4da4b11aa2",
+  "token_estimate_provenance": {
+    "method": "Official Thinking checkpoint tokenizer re-encoding native text segments. Estimates exclude template markers and EOS, and can differ from sampled IDs.",
+    "tokenizer_revision": "92ddae9fc7665e9f801d141d2e5a6b2caf2460c4",
+    "tokenizer_sha256": "58548a346eb073e5132bf7d8ad17dc6971bca36ade378ca4d2bfbc49bf60da2a",
+    "container_environment": {
+      "tokenizers": "0.20.1",
+      "add_special_tokens": false
+    }
+  }
+}

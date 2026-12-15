@@ -2,6 +2,14 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Eight-configuration reasoning comparison · December 15, 2026
+
+Each configuration answered the same 542 EvalPlus tasks. Mellum2.1 Thinking passed 456 expanded tests in 80.0 request minutes. Instruct passed 432 in 13.7 minutes. The three Qwen builds gained 14, 24 and 15 expanded passes with reasoning disabled. These are measurements of first-attempt Python function completions. [Full report](reports/eight-way-reasoning-20261215.md) · [Sanitized task results and settings](results/eight-way-reasoning-20261215) · [Reasoning-expenditure analysis](reports/reasoning-expenditure-20261215.md)
+
+In a retrospective replay, an independent original-test failure detector would route 63 of Instruct's responses to Mellum Thinking. Measured responses and request times for those task IDs yield 461 expanded passes in 34m 56s before any model-switching, checking or supervisor costs. Production fallback receives diagnostic feedback, a shared 8,000-token allowance and tools. Its effectiveness is a separate development question.
+
+Our development workflow now starts with Mellum2.1 Instruct under Cloud Codex supervision and escalates to Mellum Thinking when evidence supports another attempt. This is an operating decision for supervised development. The Qwen results below remain part of the research record. [Supervisory methodology](methodology/mellum-supervision.md)
+
 ## Four-model full EvalPlus · December 15, 2026
 
 Mellum2.1 Instruct, NVFP4, IQ3_XXS, and IQ3_S completed the same 542 tasks per model. Expanded-test passes were 432, 423, 415, and 407 respectively. [Report](reports/four-way-20261215.md) · [Per-task CSV](results/four-way-20261215/task-results.csv) · [Summary and configuration](results/four-way-20261215)
@@ -15,7 +23,7 @@ On the same 542 tasks, NVFP4 passed **419** expanded tests (77.3%) and IQ3_XXS p
 | IQ3_XXS | 148/164 | 266/378 | 159.8 | 7 |
 | NVFP4 | 149/164 | 270/378 | 117.6 | 2 |
 
-For assignments where verified completion matters more than speed, the proposed policy starts with NVFP4 and allows one IQ3 fallback after an independent acceptance check fails. The observed advantage in nonempty completion is small, and the number of supervisor interventions was not measured. The full report includes original-test scores, paired intervals, observed token-budget curves, timing percentiles and failure cases. [Final analysis and figures](reports/paired-20261211.md) · [Updated escalation policy](methodology/agent-budget-policy.md) · [Machine-readable results](results/paired-20261211) · [Independent failure analysis](reports/paired-failure-analysis.md)
+The earlier Qwen-only proposal starts with NVFP4 and allows one IQ3 fallback after an independent acceptance check fails. The observed advantage in nonempty completion is small, and the number of supervisor interventions was not measured. The full report includes original-test scores, paired intervals, observed token-budget curves, timing percentiles and failure cases. [Final analysis and figures](reports/paired-20261211.md) · [Updated escalation policy](methodology/agent-budget-policy.md) · [Machine-readable results](results/paired-20261211) · [Independent failure analysis](reports/paired-failure-analysis.md)
 
 ## Preliminary IQ3 results
 
