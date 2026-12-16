@@ -8,7 +8,7 @@ Each configuration answered the same 542 EvalPlus tasks. Mellum2.1 Thinking pass
 
 In a retrospective replay, an independent original-test failure detector would route 63 of Instruct's responses to Mellum Thinking. Measured responses and request times for those task IDs yield 461 expanded passes in 34m 56s before any model-switching, checking or supervisor costs. Production fallback receives diagnostic feedback, a shared 8,000-token allowance and tools. Its effectiveness is a separate development question.
 
-Our development workflow now starts with Mellum2.1 Instruct under Cloud Codex supervision and escalates to Mellum Thinking when evidence supports another attempt. This is an operating decision for supervised development. The Qwen results below remain part of the research record. [Supervisory methodology](methodology/mellum-supervision.md)
+Our current development workflow prioritizes deterministic tools and direct supervisor work, using local models selectively for bounded semantic assistance and independently testable implementations. Mellum2.1 Instruct remains the default **when** a local assignment is justified; a targeted repair may use Thinking or explicitly selected NVFP4. This is an operating policy, not a demonstrated cloud savings result. [Supervisory methodology](methodology/mellum-supervision.md)
 
 ## Four-model full EvalPlus · December 15, 2026
 
