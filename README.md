@@ -2,6 +2,10 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Qwen4 NVFP4 on an RTX 4070 · December 16, 2026
+
+**Keep Magnitude 0.3.25 for this setup.** On eight matched EvalPlus tasks, the archived Magnitude run took 113.52 seconds and Ollama's API took 132.06 seconds. Launching Ollama's bundled llama.cpp server directly with an expert cache and pinned host memory took 108.84 seconds. The small time saving came with higher CPU use and GPU power draw. Ollama and the pinned configuration each passed seven expanded tests, compared with six for Magnitude. [Runtime comparison and limitations](reports/nvfp4-runtime-20261216.md) · [48 per-task results](results/nvfp4-runtime-20261216/task-results.csv)
+
 ## Eight-configuration reasoning comparison · December 15, 2026
 
 Each configuration answered the same 542 EvalPlus tasks. Mellum2.1 Thinking passed 456 expanded tests in 80.0 request minutes. Instruct passed 432 in 13.7 minutes. The three Qwen builds gained 14, 24 and 15 expanded passes with reasoning disabled. These are measurements of first-attempt Python function completions. [Full report](reports/eight-way-reasoning-20261215.md) · [Sanitized task results and settings](results/eight-way-reasoning-20261215) · [Reasoning-expenditure analysis](reports/reasoning-expenditure-20261215.md)
