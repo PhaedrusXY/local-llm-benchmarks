@@ -2,6 +2,10 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Repetition in archived completions · December 17, 2026
+
+Across 4,336 EvalPlus responses, the published repetition rule would have interrupted 135 eventual passes and 95 failures. A reasoning-only guard with code protection found one failed response it could have stopped, for an estimated 11,757 tokens saved. [Report](reports/repetition-20261217.md) · [Metrics and tables](results/repetition-20261217) · [Offline reproduction](scripts/repetition/README.md)
+
 ## Qwen4 NVFP4 on an RTX 4070 · December 16, 2026
 
 **Keep Magnitude 0.3.25 for this setup.** On eight matched EvalPlus tasks, the archived Magnitude run took 113.52 seconds and Ollama's API took 132.06 seconds. Launching Ollama's bundled llama.cpp server directly with an expert cache and pinned host memory took 108.84 seconds. The small time saving came with higher CPU use and GPU power draw. Ollama and the pinned configuration each passed seven expanded tests, compared with six for Magnitude. [Runtime comparison and limitations](reports/nvfp4-runtime-20261216.md) · [48 per-task results](results/nvfp4-runtime-20261216/task-results.csv)
