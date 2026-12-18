@@ -1,5 +1,9 @@
 # Local LLM benchmarks
 
+## Operating workflow
+
+- [Game development](workflows/game-development.md) covers tool selection, bounded delegation and independent acceptance.
+
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
 ## Repetition in archived completions · December 17, 2026
