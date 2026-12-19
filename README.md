@@ -6,6 +6,10 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Independent Basalt throughput validation · December 19, 2026 (preliminary)
+
+The earlier 252.8 tokens/s result is confirmed. Repeated, externally timed and independently tokenized Qwen4 requests measured **257.3 tokens/s** on Basalt with DFlash2, versus **104.1** without speculation and **63.5** on one fresh matched Magnitude round. Independent retokenization of the original seven Basalt receipts also yielded a conservative decode proxy of 252.3 tokens/s. The two model packs and chat encoders differ. The complete 542-task quality study is pending. [Preliminary report and figure](reports/basalt-validation-20261219.md) · [Numerical receipts](results/basalt-validation-20261219) · [Reproduction scripts](scripts/basalt-validation/README.md)
+
 ## Basalt-Ada and Freefall · December 19, 2026
 
 On a seven-request Qwen4 panel, the official Basalt NVFP4 pack with DFlash2 completed in **58.44 s** versus Magnitude's **236.80 s**. Server-reported pooled decode reached **252.8 versus 56.1 tokens/s**. Both passed two of four expanded EvalPlus tests and five of eight independently checked desktop tasks. This is a small configuration-level pilot with different weight packs. Basalt-Ada is our preferred local runtime for compatible workloads, subject to independent acceptance. [Report](reports/basalt-freefall-20261219.md) · [Sanitized numerical measurements](results/basalt-freefall-20261219) · [Reproduction and analysis](scripts/basalt-freefall/README.md)

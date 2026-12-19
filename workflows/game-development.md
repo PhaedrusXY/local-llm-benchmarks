@@ -6,6 +6,8 @@ Use scripts and existing tools for deterministic searches, moves, conversions an
 
 Prefer **Basalt-Ada with the official Qwen4-35B-A3B NVFP4 pack and DFlash2** for compatible local workloads. Use reasoning off as the first attempt for bounded coding, based on the earlier Qwen comparisons. Use a deliberate reasoning mode for a clearly specified reasoning-heavy assignment. The new [Basalt pilot](../reports/basalt-freefall-20261219.md) measured 58.44 versus 236.80 seconds for seven requests and equal expanded-test outcomes on four coding tasks. Keep independent acceptance and preserve the runtime, pack, context, actual native token count and mode in the receipt. The official Basalt pack is a different quantization mix from Magnitude's NVFP4 GGUF; accuracy equivalence remains unestablished.
 
+The [independent performance validation](../reports/basalt-validation-20261219.md) measured 257.3 externally estimated decode tokens/s with DFlash2 across three complete panel rounds. Use this verified performance evidence when estimating local worker latency. The larger Basalt accuracy and completion comparison remains in progress.
+
 The earlier FirstBreath pilot favored NVFP4 (4/6 accepted including one supervisor correction versus Mellum 1/6). The pilots differed in runtime, budgets and supervision, and the sample was small. Ollama with Mellum Instruct or Thinking and the existing Magnitude deployment remain options for unsupported models or verified tool paths. Use direct local assistance through Basalt when its interface supports the task. Model-specific multi-tool controllers must be verified with the selected runtime before production use.
 
 ## Delegation

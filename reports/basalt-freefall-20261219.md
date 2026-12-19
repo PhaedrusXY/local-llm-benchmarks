@@ -6,6 +6,8 @@ The official Basalt NVFP4 pack completed a seven-request coding, reasoning and s
 
 [Numerical dataset and summary](../results/basalt-freefall-20261219) · [Offline analysis and reproduction notes](../scripts/basalt-freefall/README.md)
 
+The [independent throughput follow-up](basalt-validation-20261219.md) subsequently confirmed the decode rate using fresh externally timed requests and separate retokenization of the original archive.
+
 ## Environment and configurations
 
 All generations ran locally on Windows 11 (build 26300), Intel Core i7-13700F (16 cores, 24 threads), 64 GiB RAM, and GeForce RTX 4070 (12,282 MiB VRAM, 200 W power limit, driver 610.88, CUDA driver API 13.3). Basalt-Ada v0.9.0-ada.1 (`d3fd97d131f05c6012ad471b766792d6261cb509`) used the native Windows SM 8.9 build, verified by its device self-test. Magnitude 0.3.25 and Ollama 0.40.21 were the comparison runtimes. Freefall v0.3.0 source revision was `8fc22dd0255aebf05d1aa777dd2920ebdcdd472a`.

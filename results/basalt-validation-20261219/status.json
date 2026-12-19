@@ -1,0 +1,14 @@
+{
+  "publication": "preliminary-independent-throughput",
+  "basalt_dflash_completed": 36,
+  "basalt_no_draft_completed": 36,
+  "magnitude_primary_completed": 12,
+  "magnitude_additional_completed": 1,
+  "magnitude_inflight_interrupted": 1,
+  "magnitude_original_planned_repeats": 3,
+  "magnitude_primary_repeats": 1,
+  "basalt_repeats": 3,
+  "archived_no_inference_retokenized": 26,
+  "official_community_preset": "pending",
+  "full_evalplus": "pending"
+}
