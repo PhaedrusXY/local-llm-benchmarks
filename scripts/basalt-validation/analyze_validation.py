@@ -200,6 +200,7 @@ def full_summary(rows, historical=False):
                       estimated_final_tokens=int(total(rows, 'final_answer_tokens_estimated')),
                       estimated_reasoning_coverage=len(measured(rows, 'reasoning_tokens_estimated')),
                       estimated_final_coverage=len(measured(rows, 'final_answer_tokens_estimated')),
+                      reasoning_channel_requests=sum(row.get('reasoning_channel_emitted') == 'True' for row in rows),
                       empty_final=sum(row.get('empty_final') == 'True' for row in rows),
                       empty_extraction=sum(row.get('empty_extraction') == 'True' for row in rows))
     else:
@@ -208,10 +209,12 @@ def full_summary(rows, historical=False):
                       'external_estimated_decode_tps', 'independent_output_tokens', 'independent_reasoning_tokens',
                       'independent_final_tokens', 'api_reasoning_tokens', 'api_reasoning_counts_available',
                       'token_count_gap_sum', 'token_count_gap_median', 'token_count_gap_max_abs',
-                      'transport_failures', 'peak_system_ram_gib', 'peak_gpu_mib', 'weighted_gpu_w', 'gpu_wh_estimate')})
+                      'transport_failures', 'peak_system_ram_gib', 'peak_gpu_mib', 'weighted_gpu_w', 'gpu_wh_estimate',
+                      'weighted_gpu_util_pct', 'weighted_cpu_pct')})
         result.update(request_timeout_failures=sum(row['request_status'] == 'timeout' for row in rows),
                       empty_final=sum(number(row, 'final_chars') == 0 for row in rows),
-                      empty_extraction=sum(number(row, 'candidate_chars') == 0 for row in rows))
+                      empty_extraction=sum(number(row, 'candidate_chars') == 0 for row in rows),
+                      failure_categories={key[0]: len(group) for key, group in groups(rows, 'failure_category').items()})
     return result
 
 
@@ -220,6 +223,24 @@ def exact_mcnemar(b, c):
     if not n:
         return 1.0
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2**n)
+
+
+def merge_historical_reasoning(rows, source):
+    if not source.exists():
+        return rows
+    index = {(row['condition'], row['task_id']): row for row in read_csv(source)}
+    for row in rows:
+        estimate = index.get((row['condition'], row['task_id']))
+        if estimate is None:
+            continue
+        if number(row, 'generated_tokens') != number(estimate, 'generated_tokens'):
+            raise ValueError('Historical reasoning estimate does not match recorded generation count')
+        for key in ('reasoning_tokens_reported', 'reasoning_tokens_estimated', 'final_answer_tokens_estimated'):
+            if estimate.get(key):
+                if row.get(key) and number(row, key) != number(estimate, key):
+                    raise ValueError('Historical reasoning estimates disagree')
+                row[key] = estimate[key]
+    return rows
 
 
 def paired(left, right, label, suite, field):
@@ -240,7 +261,7 @@ def paired(left, right, label, suite, field):
 
 
 def accuracy_summary(full, historical):
-    summaries, disagreements = [], []
+    summaries, disagreements, details = [], [], []
     for source, rows in (('basalt', full), ('historical', historical)):
         for (condition,), group in sorted(groups(rows, 'condition').items()):
             for suite in ('combined', 'humaneval', 'mbpp'):
@@ -250,12 +271,46 @@ def accuracy_summary(full, historical):
     for (condition,), group in sorted(groups(full, 'condition').items()):
         comparators = {k[0]: v for k, v in groups(historical + full, 'condition').items() if k[0] != condition}
         for label, comparator in sorted(comparators.items()):
+            other_tasks = {row['task_id']: row for row in comparator}
+            for row in group:
+                other = other_tasks[row['task_id']]
+                left_base, right_base = passed(row, 'base_pass'), passed(other, 'base_pass')
+                left_plus, right_plus = passed(row), passed(other)
+                if left_base == right_base and left_plus == right_plus:
+                    continue
+                details.append({'basalt_condition': condition, 'comparison_condition': label,
+                                'suite': row['suite'], 'task_id': row['task_id'],
+                                'basalt_base_pass': left_base, 'comparison_base_pass': right_base,
+                                'basalt_expanded_pass': left_plus, 'comparison_expanded_pass': right_plus})
             for suite in ('combined', 'humaneval', 'mbpp'):
                 left = group if suite == 'combined' else [row for row in group if row['suite'] == suite]
                 right = comparator if suite == 'combined' else [row for row in comparator if row['suite'] == suite]
                 for field in ('base_pass', 'expanded_pass'):
                     disagreements.append(paired(left, right, label, suite, field))
-    return summaries, disagreements
+    return summaries, disagreements, details
+
+
+def routing_replay(full):
+    off = {row['task_id']: row for row in full if row['condition'] == 'basalt-dflash-none'}
+    high = {row['task_id']: row for row in full if row['condition'] == 'basalt-dflash-high'}
+    if not off or off.keys() != high.keys():
+        return []
+    original_correct = sum(passed(row) for row in off.values())
+    original_wall = total(off.values(), 'wall_s')
+    original_tokens = total(off.values(), 'api_output_tokens')
+    result = []
+    for trigger, field in (('original_test_failure', 'base_pass'), ('expanded_test_failure', 'expanded_pass')):
+        routed = [task_id for task_id, row in off.items() if not passed(row, field)]
+        fallback = [high[task_id] for task_id in routed]
+        recovered = sum(passed(row) for row in fallback)
+        total_correct = original_correct + recovered
+        wall = original_wall + total(fallback, 'wall_s')
+        tokens = int(original_tokens + total(fallback, 'api_output_tokens'))
+        result.append({'trigger': trigger, 'initial_attempts': len(off), 'high_attempts': len(routed),
+                       'additional_expanded_passes': recovered, 'combined_expanded_passes': total_correct,
+                       'combined_expanded_accuracy': rate(total_correct, len(off)), 'request_seconds': wall,
+                       'generated_tokens': tokens, 'correct_per_request_hour': rate(total_correct * 3600, wall)})
+    return result
 
 
 def main():
@@ -271,9 +326,11 @@ def main():
         if not args.historical:
             raise ValueError('A published comparison CSV is required for paired analysis')
         full, historical = read_csv(args.data / 'evalplus-tasks.csv'), read_csv(args.historical)
-        accuracy, comparisons = accuracy_summary(full, historical)
-        summary.update(accuracy=accuracy, paired=comparisons)
+        merge_historical_reasoning(historical, args.historical.with_name('reasoning-token-breakdown.csv'))
+        accuracy, comparisons, details = accuracy_summary(full, historical)
+        summary.update(accuracy=accuracy, paired=comparisons, routing_replay=routing_replay(full))
         write_csv(args.data / 'paired-outcomes.csv', comparisons)
+        write_csv(args.data / 'paired-disagreements.csv', details)
     (args.data / 'analysis.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('Analyzed', len(perf), 'performance summaries and', len(summary.get('paired', [])), 'paired comparisons.')
 

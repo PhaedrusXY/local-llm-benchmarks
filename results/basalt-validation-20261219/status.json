@@ -1,5 +1,5 @@
 {
-  "publication": "preliminary-independent-throughput",
+  "publication": "final",
   "basalt_dflash_completed": 36,
   "basalt_no_draft_completed": 36,
   "magnitude_primary_completed": 12,
@@ -9,6 +9,9 @@
   "magnitude_primary_repeats": 1,
   "basalt_repeats": 3,
   "archived_no_inference_retokenized": 26,
-  "official_community_preset": "pending",
-  "full_evalplus": "pending"
+  "official_community_preset": "completed",
+  "full_evalplus": "completed",
+  "full_none_responses": 542,
+  "full_high_responses": 542,
+  "official_controls_passed_both_suites": true
 }

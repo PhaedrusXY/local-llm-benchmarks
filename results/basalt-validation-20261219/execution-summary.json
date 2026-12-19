@@ -1,0 +1,80 @@
+{
+  "basalt_loads": [
+    {
+      "condition": "basalt-dflash-performance",
+      "pack": "official",
+      "context": 32768,
+      "kv": "int8",
+      "ple": "ram",
+      "spec": 8,
+      "drafter": "dflash2",
+      "vision": true,
+      "load_seconds": 15.1733412
+    },
+    {
+      "condition": "basalt-no-draft-performance",
+      "pack": "official",
+      "context": 32768,
+      "kv": "int8",
+      "ple": "ram",
+      "spec": 0,
+      "drafter": "dflash2",
+      "vision": true,
+      "load_seconds": 17.1878404
+    },
+    {
+      "condition": "basalt-dflash-none-evalplus",
+      "pack": "official",
+      "context": 32768,
+      "kv": "int8",
+      "ple": "ram",
+      "spec": 8,
+      "drafter": "dflash2",
+      "vision": true,
+      "load_seconds": 15.7018455
+    },
+    {
+      "condition": "basalt-dflash-high-evalplus",
+      "pack": "official",
+      "context": 32768,
+      "kv": "int8",
+      "ple": "ram",
+      "spec": 8,
+      "drafter": "dflash2",
+      "vision": true,
+      "load_seconds": 15.0963107
+    }
+  ],
+  "community_elapsed_seconds": 80.4806201,
+  "community_argument_error_before_inference": true,
+  "official_grading_elapsed_seconds": 320.1415789,
+  "grading_environment": {
+    "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "image_id": "sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "evalplus_git": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+    "protocol_sha256": "5f5b25190c40a51cd1a2ec0bd0496a8208fa3af4dfa3bb1192b2d02c02712309",
+    "grader_sha256": "3147aefe33ffec0e10c9c00f3e6eb37430ea053916d2f21642937b70a5b41af3",
+    "docker": "29.10.1"
+  },
+  "artifact_integrity": {
+    "verified_full_evalplus_responses": {
+      "basalt-dflash-none": 542,
+      "basalt-dflash-high": 542
+    },
+    "indexed_files": 11540,
+    "index_sha256": "2e735bca50281b25d0d4f851c251833891c872da7335d04cdda7a6073c9b4864",
+    "index": "artifact-index.sha256"
+  },
+  "magnitude_context_preserved": true,
+  "magnitude_drafter_preserved": true,
+  "docker_started_for_grading_and_stopped_after": true,
+  "frozen_prompt_sha256": "3c49abf79de86eb829efd386678df7cacf1bcab721431c9a3f63ca4da4b11aa2",
+  "basalt_ada_version": "0.9.0-ada.1",
+  "basalt_source_commit": "d3fd97d131f05c6012ad471b766792d6261cb509",
+  "basalt_pack_sha256": "09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0",
+  "basalt_pack_revision": "e986e975935d96b01f491dd9f9bf4ca9dce112d5",
+  "magnitude_version": "0.3.25",
+  "magnitude_gguf_revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+  "magnitude_chat_template_sha256": "fa5c7fb06ab489f810663114f507c0473460162d89721c3b6b85081a1b65da4f",
+  "basalt_qwen4_encoder_sha256": "23472038a0a350f80821e792daffb69695a9558bed0c55d731a947b88a193375"
+}

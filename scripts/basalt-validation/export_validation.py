@@ -57,6 +57,22 @@ def identity_summary(identity, folder, condition):
     return result
 
 
+def failure_category(row):
+    if row['request_status'] != 'completed':
+        return row['request_status']
+    if row['expanded_pass']:
+        return 'expanded_pass'
+    if not row['final_chars']:
+        return 'no_final_at_cap' if row['finish_reason'] == 'length' else 'no_final'
+    if not row['candidate_chars']:
+        return 'empty_extraction'
+    if row['finish_reason'] == 'length':
+        return 'capped_and_failed'
+    if 'timeout' in (row['base_status'], row['plus_status']):
+        return 'evaluator_timeout'
+    return 'expanded_tests_failed' if row['base_pass'] else 'original_tests_failed'
+
+
 def measurements(row, arm, request):
     error = row.get('error')
     status = ('timeout' if error and 'timeout' in error['type'].lower() else
@@ -135,6 +151,7 @@ def export(root, dest, allow_partial=False):
                           base_pass=grade['base_pass'], expanded_pass=grade['expanded_pass'],
                           parse_status=grade['parse_status'], final_chars=grade['final_chars'],
                           candidate_chars=grade['candidate_chars'])
+            result['failure_category'] = failure_category(result)
             full.append(result)
         identities.append(identity_summary(identity, folder, arm))
     csv_file(dest / 'evalplus-tasks.csv', full)

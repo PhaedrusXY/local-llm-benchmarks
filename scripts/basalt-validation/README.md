@@ -1,12 +1,12 @@
 # Reproduce the independent validation
 
-The preliminary analysis is entirely offline. From this repository's root, run the following with Python 3.10+.
+The completed analysis is entirely offline. From this repository's root, run the following with Python 3.10+.
 
 ```sh
-python scripts/basalt-validation/analyze_validation.py --data results/basalt-validation-20261219
+python scripts/basalt-validation/analyze_validation.py --data results/basalt-validation-20261219 --historical results/eight-way-reasoning-20261215/task-results.csv
 ```
 
-The regenerated `analysis.json` aggregates the 85 delivered performance receipts and the 26 independently retokenized archived responses. The primary scope excludes the additional delivered Magnitude response after the first comparison round. The interrupted subsequent request has no complete scored receipt. Use Matplotlib to regenerate the figure.
+The regenerated `analysis.json` aggregates the 85 delivered performance receipts, 26 independently retokenized archived responses, 1,084 newly graded EvalPlus outcomes and all earlier paired task results. The historical reasoning breakdown is automatically read from the sibling `reasoning-token-breakdown.csv` when available. `paired-outcomes.csv` gives exact paired counts and `paired-disagreements.csv` identifies all discordant tasks. The primary performance scope excludes the additional delivered Magnitude response after the first comparison round. The interrupted subsequent request has no complete scored receipt. Use Matplotlib to regenerate both figures.
 
 ```sh
 python scripts/basalt-validation/plot_validation.py --analysis results/basalt-validation-20261219/analysis.json --output figures/basalt-validation-20261219
@@ -37,4 +37,14 @@ python scripts/basalt-validation/benchmark_client.py --root NEW_ARCHIVE --baseli
 python scripts/basalt-validation/benchmark_client.py --root NEW_ARCHIVE --baseline FROZEN_INPUTS --pilot PILOT_ARCHIVE --gguf QWEN4_NVFP4_GGUF --phase evalplus --arm basalt-dflash --effort high
 ```
 
-Use the existing [official grading entry point](../grade.py) and its pinned Linux evaluation environment with canonical and intentional-failure controls. Extract final answers using the frozen EvalPlus sanitizer and preserve each first response, including capped or empty completions. The benchmark client saves all raw artifacts locally and refuses to replace ambiguous incomplete attempts or mix settings. For the official community benchmark, the installed Ada version exposes `basalt-bench --community --model MODEL.basalt --submitter NAME --community-dir OUTPUT --fixtures FIXTURES --logs LOGS`; this separate vendor-defined preset has its own fixed conditions.
+The verified `grade_evalplus.py` bridge reuses the existing [official grading entry point](../grade.py) and pinned Linux evaluation environment with canonical and intentional-failure controls. Install the pinned EvalPlus Python package for its text-only sanitizer and place the clean checkout at `FROZEN_INPUTS/evalplus` at revision `26d6d00bb1fd0fa37f39c99d5290da67891d1c5e`. Store the versioned compressed dataset releases under `FROZEN_INPUTS/data` and reconstruct the prompt file as above. Obtain the exact Linux Docker image digest in the [frozen protocol](../../methodology/evalplus.json) before offline grading begins.
+
+```sh
+python scripts/basalt-validation/grade_evalplus.py --root NEW_ARCHIVE --historical FROZEN_INPUTS --repository . --effort none high
+python scripts/basalt-validation/seal_archive.py --archive NEW_ARCHIVE
+python scripts/basalt-validation/export_validation.py --archive NEW_ARCHIVE --destination REPRODUCED_NUMERICAL_DATA
+```
+
+The grader checks the original evaluator and dataset hashes, extracts final answers with the archived sanitizer and preserves each first response, including capped or empty completions. The Docker evaluator runs with network disabled, a read-only root, unprivileged UID, 2 CPUs and 6 GiB memory. The seal verifies complete task coverage and the raw-response and candidate hashes that entered grading. The client saves all raw artifacts locally and refuses to replace ambiguous incomplete attempts or mix settings.
+
+For the official community benchmark, the installed Ada version exposes `basalt-bench --community --model MODEL.basalt --submitter LOCAL-RTX4070 --community-dir OUTPUT --fixtures FIXTURES --logs LOGS`. This separate vendor-defined preset has its own fixed conditions. The actual row and execution timing are in the public results directory.

@@ -76,7 +76,7 @@ def accuracy_chart(summary, output):
     a.set_xlim(0, 103)
     a.invert_yaxis()
     a.set_xlabel('Pass@1 (%) on 542 tasks')
-    a.legend(frameon=False, fontsize=9, loc='lower left')
+    a.legend(frameon=False, fontsize=9, loc='lower left', bbox_to_anchor=(0, 1.015), ncol=2)
     b.barh(y, [row['expanded_correct_per_hour'] for row in rows], color=colors, height=.56)
     for i, row in enumerate(rows):
         b.text(row['expanded_correct_per_hour'] + max(r['expanded_correct_per_hour'] for r in rows)*.012, i,

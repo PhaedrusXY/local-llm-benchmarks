@@ -97,5 +97,75 @@
     "condition": "magnitude-dflash",
     "batches": 0,
     "batch_wall_s": null
+  },
+  {
+    "arm": "basalt-dflash",
+    "phase": "evalplus",
+    "requested_effort": "none",
+    "context": 32768,
+    "planned_requests": 542,
+    "plan_sha256": "9b2bdfb500057a7810285d7da56f12a1712f38c42be2464b1a905741fe9b06bd",
+    "requested_sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "seed": 424242
+    },
+    "tokenizer": {
+      "model_kind": "basalt",
+      "vocabulary_size": 248320,
+      "pre_tokenizer": "qwen4",
+      "section_sha256": {
+        "vocab.json": "3b55d58d96265be9c2aa771957fd1006901a0efa1f72caa2b6f281a2db1122f9",
+        "merges.txt": "e663719cc189ead201db78ccfe0cdc7da8a13abb93483dc281a8021306a5387c",
+        "token_type.json": "d735e8826140a2525cf23bd7e2ea7788a709530a9f2a30c1557c0b2b369121ad",
+        "tokenizer.json": "8cd6c52a22aa6bd9756e89f8fb0bba2a6cd664a1303513b24ce1d6881082af61"
+      },
+      "canonical_vocab_sha256": "048e64b14a4050a4f0cb742c481a51343c6b0000e18758fec275a903a3b91fd9",
+      "canonical_merges_sha256": "71e4d2017429c0b682f619f1af1d00e5f1253fbbfa3af688514a2dde0b2dfe6d",
+      "canonical_types_sha256": "51941c5c4c0d5ff31e2f8deddb6834b9e4ab7776e1acaa4a0a6654b03ddb0c69"
+    },
+    "timeout_seconds": 3600.0,
+    "condition": "basalt-dflash-none",
+    "batches": 1,
+    "batch_wall_s": 970.9467848
+  },
+  {
+    "arm": "basalt-dflash",
+    "phase": "evalplus",
+    "requested_effort": "high",
+    "context": 32768,
+    "planned_requests": 542,
+    "plan_sha256": "4152fff467c6233040225c399d37f671013c4faae256a3fbdd729d549662dde1",
+    "requested_sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "seed": 424242
+    },
+    "tokenizer": {
+      "model_kind": "basalt",
+      "vocabulary_size": 248320,
+      "pre_tokenizer": "qwen4",
+      "section_sha256": {
+        "vocab.json": "3b55d58d96265be9c2aa771957fd1006901a0efa1f72caa2b6f281a2db1122f9",
+        "merges.txt": "e663719cc189ead201db78ccfe0cdc7da8a13abb93483dc281a8021306a5387c",
+        "token_type.json": "d735e8826140a2525cf23bd7e2ea7788a709530a9f2a30c1557c0b2b369121ad",
+        "tokenizer.json": "8cd6c52a22aa6bd9756e89f8fb0bba2a6cd664a1303513b24ce1d6881082af61"
+      },
+      "canonical_vocab_sha256": "048e64b14a4050a4f0cb742c481a51343c6b0000e18758fec275a903a3b91fd9",
+      "canonical_merges_sha256": "71e4d2017429c0b682f619f1af1d00e5f1253fbbfa3af688514a2dde0b2dfe6d",
+      "canonical_types_sha256": "51941c5c4c0d5ff31e2f8deddb6834b9e4ab7776e1acaa4a0a6654b03ddb0c69"
+    },
+    "timeout_seconds": 3600.0,
+    "condition": "basalt-dflash-high",
+    "batches": 1,
+    "batch_wall_s": 2923.5029087
   }
 ]
