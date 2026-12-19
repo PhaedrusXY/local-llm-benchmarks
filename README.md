@@ -6,13 +6,17 @@
 
 Reproducible programming benchmarks for locally served models. Each published run pairs frozen model-generated Python with the official EvalPlus outcomes and the time and tokens spent on **every** attempt.
 
+## Basalt-Ada and Freefall · December 19, 2026
+
+On a seven-request Qwen4 panel, the official Basalt NVFP4 pack with DFlash2 completed in **58.44 s** versus Magnitude's **236.80 s**. Server-reported pooled decode reached **252.8 versus 56.1 tokens/s**. Both passed two of four expanded EvalPlus tests and five of eight independently checked desktop tasks. This is a small configuration-level pilot with different weight packs. Basalt-Ada is our preferred local runtime for compatible workloads, subject to independent acceptance. [Report](reports/basalt-freefall-20261219.md) · [Sanitized numerical measurements](results/basalt-freefall-20261219) · [Reproduction and analysis](scripts/basalt-freefall/README.md)
+
 ## Repetition in archived completions · December 17, 2026
 
 Across 4,336 EvalPlus responses, the published repetition rule would have interrupted 135 eventual passes and 95 failures. A reasoning-only guard with code protection found one failed response it could have stopped, for an estimated 11,757 tokens saved. [Report](reports/repetition-20261217.md) · [Metrics and tables](results/repetition-20261217) · [Offline reproduction](scripts/repetition/README.md)
 
 ## Qwen4 NVFP4 on an RTX 4070 · December 16, 2026
 
-**Keep Magnitude 0.3.25 for this setup.** On eight matched EvalPlus tasks, the archived Magnitude run took 113.52 seconds and Ollama's API took 132.06 seconds. Launching Ollama's bundled llama.cpp server directly with an expert cache and pinned host memory took 108.84 seconds. The small time saving came with higher CPU use and GPU power draw. Ollama and the pinned configuration each passed seven expanded tests, compared with six for Magnitude. [Runtime comparison and limitations](reports/nvfp4-runtime-20261216.md) · [48 per-task results](results/nvfp4-runtime-20261216/task-results.csv)
+**December 16 recommendation was Magnitude 0.3.25 for this setup.** On eight matched EvalPlus tasks, the archived Magnitude run took 113.52 seconds and Ollama's API took 132.06 seconds. Launching Ollama's bundled llama.cpp server directly with an expert cache and pinned host memory took 108.84 seconds. The small time saving came with higher CPU use and GPU power draw. Ollama and the pinned configuration each passed seven expanded tests, compared with six for Magnitude. [Runtime comparison and limitations](reports/nvfp4-runtime-20261216.md) · [48 per-task results](results/nvfp4-runtime-20261216/task-results.csv)
 
 ## Eight-configuration reasoning comparison · December 15, 2026
 
@@ -20,7 +24,7 @@ Each configuration answered the same 542 EvalPlus tasks. Mellum2.1 Thinking pass
 
 In a retrospective replay, an independent original-test failure detector would route 63 of Instruct's responses to Mellum Thinking. Measured responses and request times for those task IDs yield 461 expanded passes in 34m 56s before any model-switching, checking or supervisor costs. Production fallback receives diagnostic feedback, a shared 8,000-token allowance and tools. Its effectiveness is a separate development question.
 
-Our current development workflow prioritizes deterministic tools and direct supervisor work, using local models selectively for bounded semantic assistance and independently testable implementations. Mellum2.1 Instruct remains the default **when** a local assignment is justified; a targeted repair may use Thinking or explicitly selected NVFP4. This is an operating policy, not a demonstrated cloud savings result. [Supervisory methodology](methodology/mellum-supervision.md)
+The December 16 development policy prioritized deterministic tools and direct supervisor work, using Mellum2.1 Instruct for justified local assignments and Thinking or selected NVFP4 for targeted repairs. The [current workflow](workflows/game-development.md) now favors compatible Basalt-Ada workloads. Cloud savings remain unmeasured. [Supervisory methodology and history](methodology/mellum-supervision.md)
 
 ## Four-model full EvalPlus · December 15, 2026
 

@@ -1,6 +1,8 @@
 # Local-model supervision for repository development
 
-**Active operating policy, 2026-12-16.** Cloud Codex owns architecture, task selection, specification, verification and integration. Local inference is an optional technical-assistance tier; the default local model, when a task warrants delegation, remains JetBrains Mellum2.1 Instruct Q4_K_M on Ollama. Mellum2.1 Thinking Q4_K_M (embedded GGUF renderer) is a targeted alternative, not an automatic second attempt. Qwen NVFP4 is available for explicitly selected bounded tasks; other Qwen quantizations and Magnitude benchmark configurations remain historical unless separately requested. This policy change does not alter model settings, published scores, or claim a newly validated implementation.
+**December 19 update.** The [current development workflow](../workflows/game-development.md) favors Basalt-Ada for compatible local workloads after the [runtime and desktop pilot](../reports/basalt-freefall-20261219.md). The policy below records the December 16 Mellum supervision configuration and its established acceptance discipline.
+
+**Operating policy as of 2026-12-16.** Cloud Codex owns architecture, task selection, specification, verification and integration. Local inference is an optional technical-assistance tier; the default local model, when a task warrants delegation, remains JetBrains Mellum2.1 Instruct Q4_K_M on Ollama. Mellum2.1 Thinking Q4_K_M (embedded GGUF renderer) is a targeted alternative, not an automatic second attempt. Qwen NVFP4 is available for explicitly selected bounded tasks; other Qwen quantizations and Magnitude benchmark configurations remain historical unless separately requested. This policy change does not alter model settings, published scores, or claim a newly validated implementation.
 
 ## Task selection before model selection
 

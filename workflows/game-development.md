@@ -4,13 +4,17 @@
 
 Use scripts and existing tools for deterministic searches, moves, conversions and validation. Use a local model for bounded semantic tasks and small independently testable changes when preparation and review are worthwhile. Cloud Codex handles architecture, ambiguous requirements, cross-file debugging, creative decisions and integration.
 
-Prefer Qwen NVFP4 with reasoning off for bounded local coding. The FirstBreath pilot favored NVFP4 (4/6 accepted including one supervisor correction versus Mellum 1/6). The pilots differed in runtime, budgets and supervision, and the sample was small. Mellum Instruct remains an option for simple extraction, classification and straightforward transformations with cheap verification. Thinking is an optional targeted experiment.
+Prefer **Basalt-Ada with the official Qwen4-35B-A3B NVFP4 pack and DFlash2** for compatible local workloads. Use reasoning off as the first attempt for bounded coding, based on the earlier Qwen comparisons. Use a deliberate reasoning mode for a clearly specified reasoning-heavy assignment. The new [Basalt pilot](../reports/basalt-freefall-20261219.md) measured 58.44 versus 236.80 seconds for seven requests and equal expanded-test outcomes on four coding tasks. Keep independent acceptance and preserve the runtime, pack, context, actual native token count and mode in the receipt. The official Basalt pack is a different quantization mix from Magnitude's NVFP4 GGUF; accuracy equivalence remains unestablished.
+
+The earlier FirstBreath pilot favored NVFP4 (4/6 accepted including one supervisor correction versus Mellum 1/6). The pilots differed in runtime, budgets and supervision, and the sample was small. Ollama with Mellum Instruct or Thinking and the existing Magnitude deployment remain options for unsupported models or verified tool paths. Use direct local assistance through Basalt when its interface supports the task. Model-specific multi-tool controllers must be verified with the selected runtime before production use.
 
 ## Delegation
 
 Give a short objective, relevant source and interface, permitted files and a concrete acceptance check. If explaining the solution requires most of the work, implement directly. Use an isolated scratch snapshot with restricted tools and paths. Preserve unrelated work and keep integration and publishing with the supervisor.
 
 Run independent checks appropriate to the change, including behavioral or visual tests when needed. Permit one focused repair when a useful patch and specific failure justify it. Stop early on unchanged failures, absent progress or broken tools. Preserve partial work and confirm the worker has stopped before takeover. The existing 8,000 combined generated-token ceiling and 4,000-token progress check apply to the established FirstBreath worker protocol.
+
+Start Basalt using the measured native Ada release on loopback. Prefer RAM PLE when sufficient physical memory is available; direct SSD PLE is a tested lower-memory alternative. Use 32,768 as the tested context ceiling and trim input to the relevant evidence. The exact-retrieval probes passed at 4K and 8K and failed at 16K and 32K. Keep one large model loaded at a time and unload before competing GPU work. Use the native OpenAI cloud connection for the supervisor and an explicitly separate local endpoint for delegated requests.
 
 ## Evaluation
 

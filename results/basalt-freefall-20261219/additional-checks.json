@@ -1,0 +1,23 @@
+{
+  "voice": {
+    "audio_seconds": 4.555,
+    "elapsed_seconds": 0.4717038000235334,
+    "exact_normalized": true
+  },
+  "mcp": {
+    "protocol": "2025-11-25",
+    "tool_count": 9,
+    "desktop_attached": false
+  },
+  "scale_repair": {
+    "verified_expert_payloads": 10240,
+    "expert_bytes_sha256": "73a3f0fc1c2d93bac157b705ca3909e3a9ee6085508afaa67fa8fc9c8d5dfae9",
+    "verified_weight_scales": 30720,
+    "scale_tail_sha256": "85be97199b161955d24db791417bb8943040c84e1ffc5a124f55e9a2e85f0b52",
+    "ignored_input_scales": 30720,
+    "input_scale_min": 0.0016392299439758062,
+    "input_scale_max": 0.0773809552192688,
+    "pack_bytes": 45055851954,
+    "unchanged_other_sections": 11
+  }
+}

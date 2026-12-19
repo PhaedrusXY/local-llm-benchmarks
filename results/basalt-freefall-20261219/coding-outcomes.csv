@@ -1,0 +1,11 @@
+arm,task,parse_status,finish_reason,base_status,plus_status,base_pass,expanded_pass
+magnitude-dflash,HumanEval/0,ok,stop,pass,pass,True,True
+magnitude-dflash,HumanEval/124,ok,stop,pass,fail,True,False
+basalt-converted-ram,HumanEval/0,ok,stop,pass,pass,True,True
+basalt-official-dflash,HumanEval/0,ok,stop,pass,pass,True,True
+basalt-official-dflash,HumanEval/124,ok,stop,pass,fail,True,False
+magnitude-dflash,Mbpp/2,ok,stop,pass,pass,True,True
+magnitude-dflash,Mbpp/448,ok,stop,pass,fail,True,False
+basalt-converted-ram,Mbpp/2,ok,stop,pass,pass,True,True
+basalt-official-dflash,Mbpp/2,ok,stop,pass,pass,True,True
+basalt-official-dflash,Mbpp/448,ok,stop,fail,fail,False,False
